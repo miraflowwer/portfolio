@@ -53,7 +53,7 @@ EXPERIENCE = [
 ]
 PROJECTS = [
     ('Kulambo', PROFILE + '/kulambo', 'Python, PyTorch, LightGBM, React, TypeScript', 'December 2026', [
-        'Built a solo research prototype that forecasts weekly dengue cases in Quezon City one to eight weeks ahead and shows a likely range beside each estimate, all in the browser.',
+        'Revamped my senior high school research capstone, whose software I built on my own, into a browser-based prototype that forecasts weekly dengue cases in Quezon City up to eight weeks ahead, with a likely range.',
         'Tested eight models on 2024 and 2025 data under rules fixed in advance, then chose LightGBM over my own neural network after it cut forecast error by 57% against a same-week-last-year baseline.']),
     ('Tanim', PROFILE + '/Tanim', 'React, TypeScript, Python, SQLite', 'September 2026', [
         'Built an offline planner as main full-stack developer so Luzon farmers and cooperatives can compare crops by harvest records, farmgate prices and production costs before they plant.',
