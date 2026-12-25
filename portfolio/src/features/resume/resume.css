@@ -1,0 +1,38 @@
+    /* Résumé. One screen of pond with the page held in front of it. */
+    html[data-page=resume] { overscroll-behavior:none; background:#b1d5e1 }
+    .viewing { --split:39%; height:var(--view); min-height:0; padding:0; overflow:hidden }
+    .resume-side { position:absolute; left:var(--gutter); top:calc(var(--mast) + clamp(.5rem,3vh,2rem)); width:calc(var(--split) - var(--gutter)) }
+    .resume-side h2 { font-size:clamp(3.4rem,min(9.6vw,18vh),11rem); line-height:.86; letter-spacing:-.042em }
+    .resume-side h2 i { display:block; letter-spacing:-.05em }
+    .resume-tools { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 2rem; margin-top:clamp(1rem,3.4vh,2.2rem) }
+    .icon.down { rotate:90deg }
+    .zoom { display:flex; align-items:center; flex-basis:100%; margin-left:-12px }
+    .zoom button { display:grid; place-items:center; width:2.75rem; height:2.75rem }
+    .zoom button:disabled { opacity:.35; cursor:default }
+    .zoom output { min-width:3.6rem; text-align:center; font-weight:550; font-variant-numeric:tabular-nums }
+    /* The frame is the window onto the page. The script sets the sheet's place and size inside it. */
+    .sheet-frame { position:absolute; inset:var(--mast) 0 0 var(--split); overflow:hidden; outline:0; touch-action:none; cursor:zoom-in; user-select:none; -webkit-user-select:none }
+    .sheet-frame.closer { cursor:grab }
+    /* At rest the shadow may spill past the frame. The page itself still clips it. */
+    .sheet-frame:not(.magnified) { overflow:visible }
+    .sheet-frame.held { cursor:grabbing }
+    .sheet-frame:focus-visible .sheet { outline:3px solid #007a75; outline-offset:3px }
+    .sheet { transform-origin:0 0; position:absolute; left:0; top:0; width:612px; height:792px; background:#fff; box-shadow:0 24px 48px -14px #0d242873,0 3px 10px #0d24281f }
+    .sheet>* { position:absolute; inset:0; width:100%; height:100% }
+    .words text { fill:transparent; font-family:"Times New Roman",Times,serif; white-space:pre }
+    .words rect { fill:transparent }
+    .words a:focus-visible { outline:0; box-shadow:none }
+    .words a:focus-visible rect { stroke:#007a75; stroke-width:1.5 }
+    @media (hover:hover) and (pointer:fine) {
+      .line-link:hover .down { transform:translateX(4px) }
+      .zoom button:enabled:hover { color:var(--accent) }
+    }
+    @media (max-aspect-ratio:5/6) {
+      .resume-side { width:auto; right:var(--gutter); top:calc(var(--mast) + .2rem) }
+      .resume-side h2 { font-size:clamp(3.2rem,min(17vw,11vh),6rem); line-height:1 }
+      .resume-side h2 i { display:inline }
+      .resume-tools { gap:0 1.4rem; margin-top:.2rem }
+      .zoom { flex-basis:auto; margin-left:-8px }
+      .sheet-frame { inset:calc(var(--mast) + clamp(3.2rem,min(17vw,11vh),6rem) + 6.6rem) 0 0 }
+      .viewing .front { display:none }
+    }

@@ -1,0 +1,53 @@
+    @media (max-width:1080px),(max-aspect-ratio:11/20) {
+      .case-lead { gap:4% }
+      .case-intro .links { margin-top:.86rem }
+      .chapter,.chapter:nth-child(2) { gap:5% }
+      .chapter-text h3 { font-size:clamp(2.55rem,5.1vw,4.45rem) }
+      .model li { font-size:1.29vw }
+    }
+    /* On a wide screen the statement and the print carry the opening. The pond is only as tall as they need, plus a strip for the frog. */
+    @media (min-width:761px) and (min-aspect-ratio:5/6) {
+      .case-banner { min-height:0; padding-bottom:max(8.5rem,13.4vw) }
+      [data-pond=project] { --shore:calc(100% - var(--ph)*.275) }
+      .case-study .moon { --moon:clamp(4.5rem,7vw,8rem); --moon-x:32%; top:calc(var(--mast)*.75) }
+      .case-lead { grid-template-columns:.7fr 1.3fr; gap:4.5% }
+      .case-intro h2 { font-size:clamp(2.9rem,min(4.9vw,10vh),5.6rem); margin-bottom:.3em }
+      .hook { font-size:clamp(1.4rem,2.2vw,2.5rem); line-height:1.24; font-weight:480 }
+      .byline { margin-top:clamp(1rem,2.2vh,1.7rem) }
+      .case-intro .links { margin-top:1rem }
+      .case-cover>* { max-width:min(100%,106vh) }
+      .case-cover .enlarge img { --cap:min(64vh,720px) }
+    }
+    /* An upright tablet stacks the opening, so the print can take the full width. */
+    @media (max-aspect-ratio:5/6) {
+      .case-banner { min-height:0; padding-bottom:clamp(20rem,44vw,34rem) }
+      .case-lead { grid-template-columns:minmax(0,1fr); gap:2.4rem }
+      .hook { max-width:44ch }
+    }
+    @media (max-width:760px),(max-aspect-ratio:11/20) {
+      .case-banner { min-height:0; padding-block:calc(var(--mast) + .6rem) 62vw }
+      .case-lead,.chapter,.chapter:nth-child(2) { display:flex; flex-direction:column; align-items:stretch; gap:1.55rem }
+      .case-lead { gap:1.8rem }
+      .case-lead>* { min-width:0 }
+      .case-intro .back-work { margin-bottom:.72rem; font-size:.95rem }
+      .case-intro h2 { font-size:clamp(3.4rem,15.5vw,6rem); margin-bottom:.2em }
+      .hook { font-size:clamp(1.13rem,4.45vw,1.5rem); max-width:40ch }
+      .byline { margin-top:1.1rem; font-size:.98rem }
+      .byline span { font-size:.92em }
+      .chapter { padding-block:2.7rem }
+      .chapter:nth-child(2) .chapter-text { order:0 }
+      .chapter-text h3,.chapter:last-child h3 { font-size:clamp(2.5rem,9.8vw,3.75rem); max-width:18ch }
+      .chapter-text p { max-width:52ch }
+      .interlude .chapter-text h3 { margin-inline:auto }
+      .choices { margin-bottom:1rem }
+      .model { padding-block:1rem }
+      .model li { font-size:clamp(.66rem,2.8vw,1.2rem) }
+      .model i { font-size:clamp(2.9rem,11.4vw,5.4rem) }
+      .case-next .line-link { font-size:clamp(1.8rem,7vw,2.75rem) }
+      .case-next .back-work { font-size:.93rem; flex-shrink:0 }
+      .report { padding:1.5rem }
+      .enlarge .icon { width:2.25rem; height:2.25rem; padding:8px; right:6px; bottom:6px }
+    }
+
+    @media (max-width:480px),(max-aspect-ratio:11/20) {
+    }

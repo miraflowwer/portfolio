@@ -1,0 +1,74 @@
+    /* About */
+    :root { --lotus-field:url("{{asset features/about/assets/lotus-field.webp}}"); --willow:url("{{asset features/about/assets/willow.webp}}") }
+{{#hosted}}
+    @media (max-width:760px),(max-aspect-ratio:11/20) { :root { --willow:url("{{asset features/about/assets/willow-960.webp}}") } }
+{{/hosted}}
+    .about-grid { position:relative; isolation:isolate; overflow:clip }
+    .about-grid>.inner { display:flex; align-items:center; min-height:max(42rem,var(--screen)); padding-block:calc(var(--mast) + 1rem) clamp(11rem,27svh,17rem) }
+    .bio { width:50%; max-width:50rem }
+    /* Ardee speaks from inside a lotus stand. Everything is measured from the portrait: --me is its width, --stage its center. */
+    .about :is(.vista,.bank) { container-type:size; --me:min(50cqw,54rem,66cqh); --stage:min(74cqw,25cqw + 49rem) }
+    .glow { position:absolute; inset:0; background:radial-gradient(ellipse at 27% 56%,#fffbed 4%,#fff8dfb8 30%,transparent 58%) }
+    .lotus-field { position:absolute; left:-4%; width:108%; top:calc(var(--shore) - 1.4vw); bottom:0; background:var(--lotus-field) 60% 0/max(100%,185cqh) 100%; }
+    .willow { position:absolute; top:-1%; right:-2%; width:min(62cqw,86rem); aspect-ratio:2048/798; background:var(--willow) center/100% 100%; opacity:.85; transform-origin:50% 0; animation:willow 9s ease-in-out infinite alternate }
+    .me { position:absolute; bottom:0; left:calc(var(--stage) - var(--me)/2); width:var(--me); height:auto; }
+    .bank { z-index:1; overflow:clip; translate:0 1px }
+    .bank img { --left:calc(var(--stage) - var(--me)*.7); position:absolute; left:var(--left); top:calc(100% - var(--me)*.57); width:max(var(--me)*1.5,102cqw - var(--left)); height:auto; max-width:none; transform-origin:50% 75%; animation:lotus 8s ease-in-out infinite alternate }
+    @keyframes willow { from { transform:skewX(-1.6deg) } to { transform:skewX(1.8deg) } }
+    @keyframes lotus { from { transform:skewX(-.7deg) scaleY(.995) } to { transform:skewX(.8deg) scaleY(1.008) } }
+    :is([data-detail=low],.still) :is(.willow,.bank img) { animation:none }
+    @media (pointer:coarse) { .willow,.bank img { animation:none } }
+    @media (max-aspect-ratio:5/6) {
+      .about-grid>.inner { align-items:flex-start; min-height:0; padding-bottom:84vw }
+      .bio { width:auto; max-width:46rem }
+      .about :is(.vista,.bank) { --me:68cqw; --stage:62cqw }
+      .bio p { font-size:clamp(1.15rem,2.2vw,1.5rem) }
+    }
+    .bio h2 { margin-bottom:.18em }
+    .bio p { max-width:49ch; font-size:clamp(1.05rem,1.5vw,1.6rem); line-height:1.46; letter-spacing:-.019em }
+    .bio p+p { margin-top:.92em }
+    .bio .resume { margin-top:1.3em }
+    .about-body>section+section { border-top:1px solid var(--line) }
+    .about-body>section { padding:clamp(2rem,4.5vw,4.3rem) 0 }
+    .stack-section h3,.groups button { font:400 clamp(3.3rem,5vw,5.4rem)/1 var(--serif); letter-spacing:-.038em }
+    .stack-section h3 { margin-bottom:clamp(1.4rem,2.6vw,2.6rem) }
+    .stack>div { display:grid; grid-template-columns:27% 1fr; gap:3%; padding:1.3rem 0; align-items:baseline }
+    .stack>div+div { border-top:1px solid var(--line) }
+    .stack>div:first-child { padding-top:.7rem }
+    .stack>div:last-child { padding-bottom:.7rem }
+    .stack dt { font-weight:600; font-size:1.02rem; letter-spacing:-.025em }
+    .stack dd { display:flex; flex-wrap:wrap; gap:1.25rem 1.6rem }
+    .stack span { display:inline-flex; align-items:center; gap:.55rem; font-size:clamp(.95rem,1.08vw,1.15rem); letter-spacing:-.02em }
+    .stack img,.emblem,.stack .github-mark { object-fit:contain; flex-shrink:0 }
+    .stack .github-mark { width:1.875rem; height:1.875rem; background-color:#111010 }
+    .groups { gap:3vw; margin-bottom:clamp(2.2rem,4vw,4.5rem) }
+    .groups button { color:var(--muted); transition:color .3s }
+    .groups button[aria-pressed=true] { color:var(--ink); font-style:italic }
+    .groups { position:relative }
+    .groups::after { content:''; position:absolute; top:var(--line-y,0); left:0; width:var(--line-width,0); height:1px; background:var(--ink); translate:var(--line-x,0) 0 }
+    .groups.gliding::after { transition:translate 1s cubic-bezier(.45,0,.25,1),width 1s cubic-bezier(.45,0,.25,1) }
+    @media (prefers-reduced-motion:reduce) { .groups.gliding::after { transition:none } }
+    .record-nav { display:none }
+    .history { display:grid; grid-template-columns:27% 1fr; gap:3% }
+    .entries { border-top:1px solid var(--line) }
+    .entries button { padding:1.26rem 0; display:flex; align-items:center; justify-content:space-between; gap:1rem; text-align:left; font-size:clamp(1.04rem,1.46vw,1.4rem); line-height:1.3; letter-spacing:-.02em; width:100%; border-bottom:1px solid var(--line) }
+    .entries button[aria-pressed=true] { color:var(--accent) }
+    .entries button[aria-pressed=false] .icon { opacity:0 }
+    @media (hover:hover) and (pointer:fine) {
+      .groups button:hover,.entries button:hover { color:var(--accent) }
+      .entries button:hover .icon { opacity:1 }
+    }
+    #record { scroll-margin-top:calc(var(--mast) + 1.5rem) }
+    #record .emblem { width:3.375rem; height:3.375rem; float:right; margin:0 0 1em 1em }
+    #record h3 { font-size:clamp(2.5rem,3.85vw,4.5rem); margin-bottom:.24em }
+    #record p { font-size:clamp(1rem,1.26vw,1.23rem); line-height:1.55; letter-spacing:-.01em; max-width:60ch }
+    #record .record-meta { color:var(--muted); font-size:clamp(.9rem,1.12vw,1rem); margin-bottom:1.15rem }
+    #record .text-link { margin-top:1em }
+    #record figure { clear:both; margin-top:1.55rem }
+    /* On a wide screen the words and the picture stand side by side, level with the list. */
+    @media (min-width:1081px) and (min-aspect-ratio:5/6) {
+      #record.pictured { display:grid; grid-template-columns:.8fr 1.2fr; gap:6%; align-items:start }
+      #record.pictured h3 { font-size:clamp(2.2rem,2.9vw,3.4rem) }
+      #record.pictured figure { margin-top:0 }
+    }
+    #record img:not(.emblem) { --cap:75vh; margin:auto }

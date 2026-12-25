@@ -1,0 +1,92 @@
+    /* One painting of a pond, framed differently on each page. */
+    :root {
+      --pond:url("{{asset shared/assets/pond.webp}}");
+      --cloud-map:url("{{asset shared/assets/clouds.webp}}");
+      --open-water:url("{{asset shared/assets/pond-water.webp}}");
+      --shape:3200/2000;
+      --rise:.625;
+      --sky:#b1d5e1;
+      --ivory:#fbf8e8;
+    }
+{{#hosted}}
+    [data-picture=mid] { --pond:url("{{asset shared/assets/pond-1920.webp}}") }
+    [data-picture=small] { --pond:url("{{asset shared/assets/pond-1280.webp}}") }
+{{/hosted}}
+    .vista { z-index:-1; background:var(--sky) }
+    .light { position:absolute; inset:0; isolation:isolate; background:var(--sky) }
+    /* --pw is the width of the picture, --px its left edge and --shore the height of the far shore on the page.
+       The shore is 44% down the picture. The sky is flat at the top, so it continues above the plate. */
+    [data-pond] { --pw:100vw; --px:0px; --ph:calc(var(--pw)*var(--rise)); --py:calc(var(--shore) - var(--ph)*.44) }
+    .pond-plate { position:absolute; left:var(--px); top:var(--py); width:var(--pw); aspect-ratio:var(--shape) }
+    .photo,.water { position:absolute; inset:0; width:100%; height:100% }
+    .photo { background:var(--pond) center/100% 100% }
+    /* Clouds cross the painted sky and thin out before they reach the shore. */
+    .clouds { position:absolute; left:-20%; width:140%; top:0; height:calc(var(--shore)*.86); background:var(--cloud-map) center/100% 100%; mix-blend-mode:screen; opacity:.62; mask-image:linear-gradient(#000 20%,#000a 55%,transparent); transform:translateX(-13%) }
+    /* Once the live canvas has painted, it holds all of this in one picture and the layers step aside. */
+    .vista:is(.live,.frozen)>.light { filter:none; transition:none }
+    .vista:is(.live,.frozen)>.light>:not(canvas) { visibility:hidden }
+    .vista:is(.live,.frozen)>.light::before,.vista:is(.live,.frozen)>.light::after { display:none!important }
+    .air { position:absolute; inset:0; width:100%; height:100% }
+    .front { z-index:1 }
+
+    /* Each role on Home and each project has its own hour: soft morning, blue noon, rose dawn, sunset, night. One wash multiplies the picture
+       and one glow lights the shore. The colors are registered so that they can fade from hour to hour. */
+    @property --high { syntax:"<color>"; inherits:true; initial-value:#fff }
+    @property --mid { syntax:"<color>"; inherits:true; initial-value:#fff }
+    @property --low { syntax:"<color>"; inherits:true; initial-value:#fff }
+    @property --glow { syntax:"<color>"; inherits:true; initial-value:#000 }
+    [data-scene] .light { --high:#fff; --mid:#fff; --low:#fff; --glow:#000; --rich:1; --lit:1; filter:saturate(var(--rich)) brightness(var(--lit)); transition:filter 1.8s ease-in-out,--high 1.8s ease-in-out,--mid 1.8s ease-in-out,--low 1.8s ease-in-out,--glow 1.8s ease-in-out }
+    [data-scene] .light::before,[data-scene] .light::after { content:""; position:absolute; inset:0; z-index:1 }
+    [data-scene] .light::before { background:linear-gradient(var(--high),var(--mid) var(--shore),var(--low)); mix-blend-mode:multiply }
+    [data-scene] .light::after { background:radial-gradient(ellipse 75% 46% at 50% var(--shore),var(--glow),#000); mix-blend-mode:screen }
+    [data-scene="1"] .light { --high:#6fb4e8; --mid:#d3eefb; --low:#b9e6f2; --rich:1.24; --lit:1.05 }
+    [data-scene="2"] .light { --high:#bfb0ea; --mid:#ffc3cc; --low:#d6d0f7; --glow:#52301f; --rich:1.16; --lit:1.04 }
+    [data-scene="3"] .light { --high:#ee8f86; --mid:#ffc387; --low:#e6a183; --glow:#5a2a08; --rich:1.12 }
+    [data-scene="4"] .light { --high:#17306b; --mid:#3f6f9c; --low:#28577f }
+
+    /* Pads are places in the picture, given as percentages of it. */
+    .pad { position:absolute; left:calc(var(--x)*1%); top:calc(var(--y)*1%); width:calc(var(--w)*1%); height:calc(var(--h)*1%); translate:-50% -50%; border-radius:50% }
+    .hopper { position:absolute; left:-80px; top:0; z-index:2; width:160px; height:0; transform-origin:50% 0; pointer-events:none }
+    .hopper img { position:absolute; left:0; bottom:-8px; width:100%; height:auto; transform-origin:50% 96% }
+    .hopper i { position:absolute; left:-2%; bottom:-20px; width:108%; height:40px; border-radius:50%; background:radial-gradient(closest-side,#1d4a2ed0,#1d4a2e70 55%,transparent) }
+
+    .bio,.resume-side,.sheet-frame,.case-lead,.print { z-index:2 }
+    .bio,.case-lead { position:relative }
+    :is(.opening,.bio,.resume-side,.case-lead) :focus-visible,.mast.clear :focus-visible { outline-color:var(--accent); box-shadow:none }
+    /* Anything held up in front of the pond is a print with the same white border. */
+    .print { padding:clamp(.4rem,.8vw,.75rem); background:#fff; box-shadow:0 26px 50px -18px #0d2428a6 }
+
+    .work,.about,.contact,.case-study { padding-top:0 }
+    .banner { position:relative; isolation:isolate; display:flex; align-items:flex-start; height:clamp(27rem,var(--screen)*.7,48rem); padding-top:calc(var(--mast) + clamp(.2rem,1.5svh,1rem)) }
+    .banner h2,.bio h2 { font-size:clamp(5rem,min(11vw,18svh),13rem); letter-spacing:-.04em }
+
+    [data-pond=home] { --shore:max(var(--view)*.45,var(--view) - var(--ph)*.56) }
+    [data-pond=work] { --shore:58% }
+    [data-pond=contact] { --pw:108vw; --px:-2vw; --shore:max(60%,100% - var(--ph)*.55) }
+    [data-pond=resume] { --shore:calc(100% - var(--ph)*.4) }
+    :is([data-pond=about],[data-pond=project]) { --shore:calc(100% - var(--ph)*.3) }
+    .perch { --x:13.5; --y:67.2; --w:20; --h:8.9 }
+    [data-pond=work] .perch { --x:60.5; --y:65.2; --w:16; --h:6.8 }
+    .page.resting :is(.vista,.front,.bank) *,.page.out * { animation-play-state:paused!important }
+
+    @media (max-aspect-ratio:5/6) {
+      :root { --pond:url("{{asset shared/assets/pond-tall.webp}}"); --open-water:url("{{asset shared/assets/pond-tall-water.webp}}"); --shape:1700/2400; --rise:1.41176 }
+{{#hosted}}
+      [data-picture=mid] { --pond:url("{{asset shared/assets/pond-tall-960.webp}}") }
+      [data-picture=small] { --pond:url("{{asset shared/assets/pond-tall-760.webp}}") }
+{{/hosted}}
+      [data-pond] { --pw:clamp(100vw,62vh,118vw); --px:calc((100vw - var(--pw))/2) }
+      [data-pond=home] { --shore:max(var(--view)*.45,var(--view) - var(--ph)*.56) }
+      [data-pond=work] { --shore:51% }
+      [data-pond=contact] { --shore:max(34%,100% - var(--ph)*.54) }
+      [data-pond=resume] { --shore:max(40%,100% - var(--ph)*.5) }
+      :is([data-pond=about],[data-pond=project]) { --shore:calc(100% - var(--ph)*.34) }
+      :is([data-pond=work],[data-pond=contact],[data-pond=about],[data-pond=project]) .perch { --x:27; --y:64.5; --w:38; --h:7.1 }
+    }
+    @media (max-width:760px),(max-aspect-ratio:11/20) {
+      .banner { height:clamp(24rem,60svh,32rem) }
+      .banner h2 { font-size:clamp(3.4rem,17vw,6.5rem) }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important }
+    }

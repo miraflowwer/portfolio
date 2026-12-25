@@ -1,0 +1,81 @@
+    /* Home. The name stands in the sky above the far shore, and the light changes with each role. */
+    .opening { height:var(--view); min-height:360px; overflow:clip; padding:0; background:var(--sky); color:var(--ink); touch-action:pan-y pinch-zoom; transition:color 1s .5s }
+    .opening[data-scene="4"],.mast.clear.night { color:var(--ivory) }
+    /* The moon hangs in the open sky, away from the pines, and lays a path of light on the water below it. */
+    .moon,.moonpath { --moon:clamp(5.5rem,min(11vw,19vh),13rem); --moon-x:15%; position:absolute; left:var(--moon-x); width:var(--moon); opacity:0 }
+    .moon { top:19%; aspect-ratio:1; border-radius:50%; background:url("{{asset features/home/assets/moon.webp}}") center/100%; box-shadow:0 0 2.5rem #ffeebf66,0 0 8rem 1rem #cfe0ff40; translate:-50% 7vh; transition:opacity 1.5s ease-in-out,translate 2.4s ease-in-out }
+    .moonpath { top:var(--shore); height:34%; translate:-50% 0; background:repeating-linear-gradient(#ffeec2 0 2px,transparent 4px 9px,#ffeec2b3 11px 12px,transparent 14px 21px); mask-image:radial-gradient(ellipse 50% 100% at 50% 0,#000a,#0004 45%,transparent); mix-blend-mode:screen; transition:opacity 1.8s ease-in-out }
+    [data-scene="4"] .moon { opacity:1; translate:-50% 0; transition-delay:.5s,.2s }
+    [data-scene="4"] .moonpath { opacity:.75; transition-delay:.7s }
+    .opening .hopper img { transition:filter 1.8s ease-in-out }
+    [data-scene="4"] .hopper img { filter:brightness(.74) saturate(.88) }
+
+    .fireflies { position:absolute; inset:0; opacity:0; transition:opacity 1.8s ease-in-out }
+    .opening[data-scene="4"] .fireflies { opacity:1 }
+    .fireflies i { position:absolute; left:var(--x); top:var(--y); width:1.8125rem; height:1.8125rem; margin:-12px; background:radial-gradient(closest-side,#ffe98a 17%,#ffd84d66 24%,transparent); translate:0 0 }
+    [data-scene="4"] .fireflies i { animation:drift 9s ease-in-out var(--lag) infinite alternate }
+    @keyframes drift { from { translate:0 0; opacity:.2 } 45% { opacity:1 } to { translate:3vw -5vh; opacity:.35 } }
+
+    .opening-type { position:absolute; inset:auto 0 calc(100% - var(--shore) + 2.3vw + clamp(1.5rem,3.4vh,2.4rem)); display:grid; justify-items:center; pointer-events:none }
+    /* The name fills the sky between the menu and the mist, and stops short of the pines. */
+    h1 { font-size:clamp(5rem,(var(--shore) - 2.3vw - 3.7rem - var(--mast)*.8)*1.33,32vw); line-height:.86; white-space:nowrap }
+    h1 i { letter-spacing:-.035em }
+    /* The role rests in the mist over the far trees. */
+    .roles { position:absolute; z-index:3; left:0; right:0; top:calc(var(--shore) - 2.3vw); translate:0 -50%; width:fit-content; margin:auto; display:flex; align-items:center; font-size:clamp(1.2rem,1.75vw,2rem); font-weight:560; line-height:1.25; letter-spacing:-.03em }
+    .roles button,.paging button,.viewer-bar button,.copy,.magnify,.dismiss { display:grid; place-items:center; width:2.875rem; height:2.875rem; flex-shrink:0 }
+    .role-window { display:grid; overflow:hidden; text-align:center }
+    .role { grid-area:1/1; display:inline-block; min-width:10.2em; padding:.14em 0 }
+    .roles .icon { width:1em; height:1em; stroke-width:1.5 }
+
+    /* Each name floats above its pad and rises when the frog sits down. Sizes follow the width of the pad. */
+    .lilypads .pad { pointer-events:auto; container-type:size; color:var(--ink); --halo:#fbf8e8 }
+    .opening[data-scene="4"] .lilypads .pad { color:var(--ivory); --halo:#06202c }
+    .lilypads .pad span { position:absolute; left:50%; bottom:76%; translate:-50% 0; font:italic 400 clamp(2.3rem,19cqw,4.8rem)/1 var(--serif); letter-spacing:-.015em; -webkit-text-stroke:.014em currentColor; white-space:nowrap; padding:.08em .2em; text-shadow:0 0 3px var(--halo),0 0 14px var(--halo); transition:translate .7s var(--ease),color .4s; animation:hover-over 3.6s ease-in-out infinite alternate }
+    .lilypads .pad:nth-of-type(even) span { animation-delay:-2.1s }
+    .lilypads .pad.seated span { translate:-50% calc(-45cqw + 8cqh) }
+    @keyframes hover-over { from { transform:translateY(.05em) } to { transform:translateY(-.1em) } }
+    [data-detail=low] .lilypads .pad span,.still .lilypads .pad span { animation:none }
+    @media (pointer:coarse) { .lilypads .pad span { animation:none } }
+    .lilypads .pad:is(a)::before,.lilypads .pad:is(a)::after { content:none }
+    .lilypads .pad:focus-visible { outline-offset:2px }
+    .lilypads .pad:focus-visible span { color:var(--accent) }
+    .opening[data-scene="4"] .lilypads .pad:focus-visible span { color:#ffc3cd }
+    .lilypads .pad:nth-of-type(1) { --x:13.5; --y:67.2; --w:20; --h:8.9 }
+    .lilypads .pad:nth-of-type(2) { --x:40; --y:88.5; --w:28.5; --h:18 }
+    .lilypads .pad:nth-of-type(3) { --x:73.5; --y:83.5; --w:25; --h:14.7 }
+    .lilypads .pad:nth-of-type(4) { --x:60.5; --y:65.2; --w:16; --h:6.8 }
+    @media (hover:hover) and (pointer:fine) { .lilypads .pad:hover span { color:var(--accent) } .opening[data-scene="4"] .lilypads .pad:hover span { color:#ffc3cd } }
+    /* Upright screens of any size use the tall picture, with the name centered in the open sky. */
+    @media (max-aspect-ratio:5/6) {
+      h1 { font-size:min(38vw,19vh) }
+      .opening-type { bottom:calc(100% - var(--shore) + min(38vw,17.5vh)) }
+      .roles { top:calc(var(--shore) - min(30vw,13.8vh)); font-size:clamp(1.4rem,2.9vw,2.1rem) }
+      /* Tall screens stack the pads, so these two names step aside for the frog instead of rising into the pad behind. */
+      .lilypads .pad.seated:nth-of-type(2) span { translate:calc(-50% - 62cqw) 14cqh }
+      .lilypads .pad.seated:nth-of-type(3) span { translate:calc(-50% + 64cqw) 22cqh }
+      .moon,.moonpath { --moon-x:26% }
+      .moon { top:11% }
+      .lilypads .pad:nth-of-type(1) { --x:27; --y:64.5; --w:38; --h:7.1 }
+      .lilypads .pad:nth-of-type(2) { --x:70; --y:73.5; --w:42; --h:9.3 }
+      .lilypads .pad:nth-of-type(3) { --x:29; --y:84.5; --w:46; --h:12.2 }
+      .lilypads .pad:nth-of-type(4) { --x:74; --y:59.2; --w:29; --h:4.8 }
+    }
+    @media (max-width:760px),(max-aspect-ratio:11/20) {
+      :root { --gutter:max(5.3vw,env(safe-area-inset-left),env(safe-area-inset-right)); --mast:4.5rem }
+      .roles { font-size:clamp(1.15rem,4.4vw,1.6rem) }
+      .local p { display:none }
+      .local img { width:3.25rem }
+      .mast { font-size:clamp(.8rem,3.6vw,.97rem) }
+      nav { gap:clamp(.83rem,4.25vw,2rem) }
+      .onward { padding-block:1rem 1.7rem }
+    }
+    @media (max-width:365px) {
+      :root { --gutter:max(4.6vw,env(safe-area-inset-left),env(safe-area-inset-right)) }
+      nav { gap:3.6vw }
+    }
+    @media (max-height:580px) and (orientation:landscape) {
+      :root { --mast:3.6rem; --gutter:max(4.35vw,env(safe-area-inset-left),env(safe-area-inset-right)) }
+      .roles { font-size:1rem }
+      h1 { font-size:min(27vw,17vh) }
+      [data-pond=home] { --shore:max(var(--view)*.44,var(--view) - var(--ph)*.56)!important }
+    }

@@ -1,0 +1,85 @@
+    /* On a wide screen the banner is a strip, and the list and preview share the rest of the first view. */
+    @media (min-width:761px) and (min-aspect-ratio:5/6) {
+      .work { --rest:calc(var(--view)*.58 - 6rem) }
+      .work .banner { height:clamp(20rem,var(--view)*.42,32rem) }
+      /* Closer to the water here, which leaves the dark pines out from behind the menu. */
+      [data-pond=work] { --pw:125vw; --shore:calc(100% - var(--ph)*.235) }
+      .showcase .project { min-height:clamp(3.75rem,var(--rest)/5,7rem); padding-block:.3em }
+      .showcase .project-title { font-size:clamp(2.1rem,min(3.9vw,var(--rest)*.115),4.3rem) }
+      .showcase .preview { height:clamp(15.5rem,var(--rest) - 8.8rem,34rem) }
+    }
+    @media (max-width:1080px),(max-aspect-ratio:11/20) {
+      .showcase { grid-template-columns:.85fr 1.15fr; gap:4vw }
+      .preview { height:29vw }
+      .project { min-height:clamp(78px,9.2vw,98px) }
+      .project-title { font-size:4.2vw }
+      .project>.external { width:1.34em; height:1.34em }
+      .stack dd { gap:1rem 1.3rem }
+    }
+    @media (max-width:865px),(max-aspect-ratio:11/20) {
+      .index .project { grid-template-columns:3% 34% 19% 1fr 1.6rem; gap:.7rem }
+      .project-title { font-size:4.3vw }
+      .filters,.switch { gap:1rem }
+    }
+    @media (max-width:760px),(max-aspect-ratio:11/20) {
+      .about-grid>.inner { display:flex; flex-direction:column; gap:1.8rem; padding-block:calc(var(--mast) + .6rem) 112vw; min-height:0 }
+      .bio { width:auto }
+      .about :is(.vista,.bank) { --me:80cqw; --stage:54cqw }
+      .glow { background:radial-gradient(ellipse at 40% 30%,#fffbedd9 4%,#fff8df99 30%,transparent 56%) }
+      .lotus-field { left:-70%; width:240% }
+      .front[data-pond=about] { display:none }
+      .willow { top:auto; bottom:72vw; right:-20%; width:150% }
+      .bio h2 { font-size:clamp(4.75rem,19vw,7rem) }
+      .work-top { padding:10px 0; gap:0 }
+      .filters,.switch { gap:0 }
+      .filters button { font-size:clamp(.77rem,3.35vw,1rem); padding:0 1.55vw }
+      .filters button:first-child { padding-left:0 }
+      .switch { margin-right:-9px }
+      .switch button { width:clamp(2.5rem,10.3vw,3.125rem); min-height:2.75rem; justify-content:center }
+      .switch span { display:none }
+      .showcase { display:flex; flex-direction:column-reverse; gap:1.75rem; align-items:stretch }
+      .project-list { width:100% }
+      .project { gap:1rem; min-height:4.25rem }
+      .project-title { font-size:clamp(2.14rem,6.5vw,3.25rem) }
+      .project>.external { width:1.45em; height:1.45em }
+      .index .project { grid-template-columns:1.5rem 1fr 1.4rem; grid-template-rows:auto auto; gap:.45rem; min-height:6.5rem; padding:1.2rem 0 }
+      .index .project-title { grid-area:1/2 }
+      .index .project>.external { grid-area:1/3 }
+      .index .project-win { display:none }
+      .index .project-info { grid-area:2/2/3/4; font-size:.93rem }
+      .index .project-info span { margin-top:.1rem; font-size:.9em }
+      .preview { height:min(56vw,40vh) }
+      .preview img { max-height:87%; max-width:90% }
+      .summary { padding:.5rem 0 .12rem }
+      .summary h3 { display:block; font-size:clamp(2rem,7.7vw,3rem); margin-bottom:.28em }
+      .summary .result { font-size:.84rem }
+      .summary .question { font-size:1.03rem; margin-top:.48em }
+      .read { font-size:1rem }
+      .history { display:flex; flex-direction:column; align-items:stretch; gap:2.2rem }
+      .bio p { font-size:1.05rem }
+      .bio .resume { margin-top:.85em }
+      .stack-section h3,.groups button { font-size:clamp(2.75rem,10.65vw,3.85rem) }
+      .stack>div { grid-template-columns:8rem 1fr }
+      .groups { gap:7vw; margin-bottom:1.7rem }
+      .entries button { padding:.82rem 0; min-height:3.375rem }
+      .history { gap:1.8rem }
+      .groups { scroll-margin-top:calc(var(--mast) + 1.5rem) }
+      .record-nav { display:flex; align-items:center; justify-content:space-between }
+      .record-number { color:var(--muted); font-size:.93rem; font-variant-numeric:tabular-nums }
+      #record h3 { font-size:2.35rem }
+      #record .emblem { margin-left:.7rem; width:3rem; height:3rem }
+    }
+    @media (max-width:570px),(max-aspect-ratio:11/20) {
+      .stack>div { display:block; padding:1.2rem 0 }
+      .stack dt { margin-bottom:.9rem }
+      .stack dd { gap:1rem 1.16rem }
+      .stack span { font-size:.9rem; gap:.42rem }
+      .stack :is(img,.github-mark) { width:1.5rem; height:1.5rem }
+      .filters button { padding:0 1.26vw }
+      .preview img { box-shadow:0 6px 12px #141f3036 }
+    }
+    @media (max-width:365px) {
+      .switch { margin-right:-4px }
+      .filters button { padding:0 .96vw; font-size:.72rem }
+      .index .project-title { font-size:1.94rem }
+    }

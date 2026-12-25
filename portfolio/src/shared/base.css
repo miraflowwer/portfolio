@@ -1,0 +1,74 @@
+@font-face{font-family:"DM Sans";src:url("{{asset shared/assets/font-9fea608a94.woff2}}") format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("{{asset shared/assets/font-5eb09b5ac0.woff2}}") format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("{{asset shared/assets/font-5a51946dff.woff2}}") format("woff2");font-style:italic;font-display:swap}
+    :root {
+      --ink:#10252d;
+      --muted:#52636a;
+      --paper:#f8f8f2;
+      --line:#152e382e;
+      --accent:#b02a5c;
+      --ease:cubic-bezier(.21,.79,.17,1);
+      --gutter:clamp(1.25rem,4.35vw,6rem);
+      --mast:clamp(4.75rem,10.4vh,6.75rem);
+      --serif:"Instrument Serif",Georgia,serif;
+      --sans:"DM Sans",system-ui,sans-serif;
+    }
+    * { box-sizing:border-box; }
+    [hidden] { display:none!important }
+    html { background:var(--paper); color:var(--ink); font:100%/1.45 var(--sans); -webkit-text-size-adjust:100% }
+    body,h1,h2,h3,h4,p,dl,dd,figure,button,ul,ol { margin:0; padding:0 }
+    h1,h2,h3,h4 { font-family:var(--serif); line-height:1; font-weight:400; letter-spacing:-.035em; text-wrap:balance }
+    p { text-wrap:pretty }
+    img,video,canvas { display:block; max-width:100% }
+    a,button,summary { color:inherit; text-decoration:none; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+    button { font:inherit; border:none; background:none }
+    a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible,.paper:focus-visible {
+      outline:3px solid #007a75; outline-offset:4px; box-shadow:0 0 0 4px var(--paper)
+    }
+    ::selection { color:#17281e; background:#ffd270 }
+    .symbols,.sr,.skip:not(:focus) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+    .skip:focus { position:fixed; z-index:20; padding:14px; background:white }
+    .icon { width:1.25em; height:1.25em; stroke:currentColor; stroke-width:1.65; fill:none; stroke-linecap:round; stroke-linejoin:round; flex:none; vertical-align:middle; transition:transform .38s var(--ease) }
+    .icon.left { rotate:180deg }
+    .external { width:1.05em; height:1.05em }
+    .github-mark { display:inline-block; background:currentColor; mask:url("{{asset features/contact/assets/contact-244b723669-64.webp}}") center/contain no-repeat }
+    /* Some browsers lay a phone page out at desktop width and shrink it, which no real desktop shape matches. The type grows back to phone size. */
+    @media (min-width:761px) and (max-aspect-ratio:11/20) { html { font-size:4.07vw } }
+    /* --view is the height a visitor can see. Safari on a Mac can count the area under its toolbar in 100dvh, so dom.js measures it there. */
+    :root { --view:100vh; --view:100dvh; --screen:100svh }
+    /* A mouse means no sliding address bar, so the full height can be used. */
+    @media (hover:hover) and (pointer:fine) { :root { --screen:var(--view) } }
+    .inner { width:min(100% - var(--gutter) * 2,108rem); margin-inline:auto }
+    .line-link,.links a,.text-link { display:inline-flex; align-items:center; gap:.6em; width:fit-content; min-height:2.75rem; font-weight:550 }
+    .line-link,.text-link { font-size:1.05rem; border-bottom:1px solid }
+    .mast { position:fixed; inset:0 0 auto; padding:0 max(var(--gutter),(100% - 108rem)/2); height:var(--mast); z-index:9; display:flex; align-items:center; justify-content:space-between;
+      font-size:clamp(.94rem,1.13vw,1.1rem); font-weight:550; background:var(--paper); transition:background-color .32s,color .32s }
+    .mast.clear { background:transparent; color:#0a242b }
+    .local,nav,.local a,nav a { display:flex; align-items:center }
+    .local a { min-width:2.75rem; height:calc(var(--mast)*.9) }
+    .local img { width:clamp(66px,6vw,98px); height:100%; object-fit:contain; transition:transform .22s ease-out }
+    .local p { margin-left:.7em; font-size:clamp(1.12rem,1.45vw,1.42rem); font-weight:620; line-height:1.25; letter-spacing:-.02em }
+    .local time { display:block; font-size:.9em; font-variant-numeric:tabular-nums; font-weight:450 }
+    nav { gap:clamp(1.5rem,3.3vw,4.5rem) }
+    nav a { min-height:2.75rem; position:relative; gap:.24em }
+    nav a::before { position:absolute; left:0; right:0; bottom:8px; height:1.5px; background:currentColor; content:""; transform-origin:left; transform:scaleX(0); transition:transform .38s var(--ease) }
+    nav a[aria-current]::before { transform:none }
+    /* Short labels keep a full touch target without spreading apart. */
+    nav a::after,.filters button::before { content:""; position:absolute; inset:0 -5px }
+    main { isolation:isolate }
+    .page { position:relative; min-height:100vh; min-height:100svh; isolation:isolate; outline:none; padding-top:var(--mast); background:var(--paper) }
+    .page.out { pointer-events:none; position:fixed; inset-inline:0; width:100%; z-index:2 }
+    .page.arriving { z-index:3; overflow:clip }
+    .ring { position:fixed; left:-100px; top:-100px; z-index:7; width:200px; height:200px; border:3px solid #fbf8e8; border-radius:50%; pointer-events:none }
+    .screen { position:absolute; inset:0; pointer-events:none; overflow:hidden; isolation:isolate; transform-origin:center }
+    .screen video { width:100%; height:100%; object-fit:cover }
+    .onward { display:flex; align-items:center; justify-content:space-between; padding-block:1.75rem 2.5rem; border-top:1px solid var(--line); gap:1rem }
+    .onward>a:first-child { display:inline-flex; align-items:center; min-height:2.75rem; font-size:1rem; color:var(--muted) }
+    .onward .line-link { border:0; font-size:clamp(1.45rem,2.6vw,2.5rem); gap:.5em; letter-spacing:-.04em; font-weight:450 }
+    @media (hover:hover) and (pointer:fine) {
+      .line-link:hover .right,.text-link:hover .right,.paging button:hover .icon,.roles button:hover .icon { transform:translateX(4px) }
+      a:hover .external { transform:translate(2px,-2px) }
+      .local a:hover img { transform:translateY(-3px) }
+      nav a:hover::before { transform:none }
+      .onward>a:first-child:hover { color:inherit; text-decoration:underline }
+    }

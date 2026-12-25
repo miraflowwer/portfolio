@@ -1,0 +1,352 @@
+{
+  "shared/assets/shared-537d2da74f.png": {
+    "sha": "537d2da74f",
+    "files": {
+      "display": "shared/assets/shared-537d2da74f-160.webp"
+    }
+  },
+  "features/about/assets/lectern-cutout.webp": {
+    "sha": "ca8ec12a09",
+    "files": {
+      "small": "features/about/assets/lectern-cutout-600.webp"
+    }
+  },
+  "features/about/assets/lotus-near.webp": {
+    "sha": "f2c345d71d",
+    "files": {
+      "small": "features/about/assets/lotus-near-1200.webp"
+    }
+  },
+  "features/about/assets/cyber.webp": {
+    "sha": "75d8776a70",
+    "files": {
+      "small": "features/about/assets/cyber-960.webp"
+    }
+  },
+  "features/about/assets/award.webp": {
+    "sha": "2a6d2bd3f9",
+    "files": {
+      "small": "features/about/assets/award-960.webp"
+    }
+  },
+  "features/about/assets/uplb.jpeg": {
+    "sha": "4b4725c20b",
+    "files": {
+      "small": "features/about/assets/uplb-960.webp"
+    }
+  },
+  "features/about/assets/space.jpeg": {
+    "sha": "d6d2f62e3a",
+    "files": {
+      "small": "features/about/assets/space-720.webp"
+    }
+  },
+  "features/about/assets/willow.webp": {
+    "sha": "d5fc4d62e4",
+    "files": {
+      "small": "features/about/assets/willow-960.webp"
+    }
+  },
+  "shared/assets/pond.webp": {
+    "sha": "f637866f7b",
+    "files": {
+      "mid": "shared/assets/pond-1920.webp",
+      "small": "shared/assets/pond-1280.webp"
+    }
+  },
+  "shared/assets/pond-tall.webp": {
+    "sha": "df0a54d97a",
+    "files": {
+      "mid": "shared/assets/pond-tall-960.webp",
+      "small": "shared/assets/pond-tall-760.webp"
+    }
+  },
+  "features/work/assets/WILD.webp": {
+    "sha": "7996a388f5",
+    "files": {
+      "small": "features/work/assets/WILD-800.webp"
+    }
+  },
+  "features/work/assets/TANIM.webp": {
+    "sha": "692d36cf58",
+    "files": {
+      "small": "features/work/assets/TANIM-800.webp"
+    }
+  },
+  "features/work/assets/en.webp": {
+    "sha": "ce5522b6cc",
+    "files": {
+      "small": "features/work/assets/en-800.webp"
+    }
+  },
+  "features/work/assets/tl.webp": {
+    "sha": "1c2a20c6da",
+    "files": {
+      "small": "features/work/assets/tl-800.webp"
+    }
+  },
+  "features/work/assets/frame0.webp": {
+    "sha": "09fc7ce5e9",
+    "files": {
+      "small": "features/work/assets/frame0-800.webp"
+    }
+  },
+  "features/work/assets/frame1.webp": {
+    "sha": "63fc64da76",
+    "files": {
+      "small": "features/work/assets/frame1-800.webp"
+    }
+  },
+  "features/work/assets/frame4.webp": {
+    "sha": "a5aecee09b",
+    "files": {
+      "small": "features/work/assets/frame4-800.webp"
+    }
+  },
+  "features/work/assets/kulambo.webp": {
+    "sha": "3109ef11de",
+    "files": {
+      "small": "features/work/assets/kulambo-800.webp"
+    }
+  },
+  "features/work/assets/kulambo_peak.webp": {
+    "sha": "8038a1cfa3",
+    "files": {
+      "small": "features/work/assets/kulambo_peak-800.webp"
+    }
+  },
+  "features/work/assets/kulambo_after.webp": {
+    "sha": "8cede37411",
+    "files": {
+      "small": "features/work/assets/kulambo_after-800.webp"
+    }
+  },
+  "features/work/assets/kulambo_brief.webp": {
+    "sha": "1d03262de7",
+    "files": {
+      "small": "features/work/assets/kulambo_brief-800.webp"
+    }
+  },
+  "features/work/assets/kulambo_results.webp": {
+    "sha": "a5b6fb253b",
+    "files": {
+      "small": "features/work/assets/kulambo_results-800.webp"
+    }
+  },
+  "features/about/assets/about-d49cd01f12.png": {
+    "sha": "d49cd01f12",
+    "files": {
+      "display": "features/about/assets/about-d49cd01f12-64.webp"
+    }
+  },
+  "features/about/assets/about-ed7faf9f63.png": {
+    "sha": "ed7faf9f63",
+    "files": {
+      "display": "features/about/assets/about-ed7faf9f63-64.webp"
+    }
+  },
+  "features/about/assets/about-d53ac513b1.png": {
+    "sha": "d53ac513b1",
+    "files": {
+      "display": "features/about/assets/about-d53ac513b1-64.webp"
+    }
+  },
+  "features/about/assets/about-d93ebe799d.png": {
+    "sha": "d93ebe799d",
+    "files": {
+      "display": "features/about/assets/about-d93ebe799d-64.webp"
+    }
+  },
+  "features/about/assets/about-816555895c.png": {
+    "sha": "816555895c",
+    "files": {
+      "display": "features/about/assets/about-816555895c-64.webp"
+    }
+  },
+  "features/about/assets/about-d93bb71c13.png": {
+    "sha": "d93bb71c13",
+    "files": {
+      "display": "features/about/assets/about-d93bb71c13-64.webp"
+    }
+  },
+  "features/about/assets/about-89234100f2.png": {
+    "sha": "89234100f2",
+    "files": {
+      "display": "features/about/assets/about-89234100f2-64.webp"
+    }
+  },
+  "features/about/assets/about-625d733eff.png": {
+    "sha": "625d733eff",
+    "files": {
+      "display": "features/about/assets/about-625d733eff-64.webp"
+    }
+  },
+  "features/about/assets/about-3c4761f041.png": {
+    "sha": "3c4761f041",
+    "files": {
+      "display": "features/about/assets/about-3c4761f041-64.webp"
+    }
+  },
+  "features/about/assets/about-d26464f00b.png": {
+    "sha": "d26464f00b",
+    "files": {
+      "display": "features/about/assets/about-d26464f00b-64.webp"
+    }
+  },
+  "features/about/assets/about-94e718559b.png": {
+    "sha": "94e718559b",
+    "files": {
+      "display": "features/about/assets/about-94e718559b-64.webp"
+    }
+  },
+  "features/about/assets/about-a31276df01.png": {
+    "sha": "a31276df01",
+    "files": {
+      "display": "features/about/assets/about-a31276df01-64.webp"
+    }
+  },
+  "features/about/assets/about-0b0f6d2d39.png": {
+    "sha": "0b0f6d2d39",
+    "files": {
+      "display": "features/about/assets/about-0b0f6d2d39-64.webp"
+    }
+  },
+  "features/about/assets/about-2f05195f7f.png": {
+    "sha": "2f05195f7f",
+    "files": {
+      "display": "features/about/assets/about-2f05195f7f-64.webp"
+    }
+  },
+  "features/about/assets/about-959dbe9ed4.png": {
+    "sha": "959dbe9ed4",
+    "files": {
+      "display": "features/about/assets/about-959dbe9ed4-64.webp"
+    }
+  },
+  "features/about/assets/about-143ca56cac.png": {
+    "sha": "143ca56cac",
+    "files": {
+      "display": "features/about/assets/about-143ca56cac-64.webp"
+    }
+  },
+  "features/about/assets/about-a418661438.png": {
+    "sha": "a418661438",
+    "files": {
+      "display": "features/about/assets/about-a418661438-64.webp"
+    }
+  },
+  "features/about/assets/about-5ae7313bc1.png": {
+    "sha": "5ae7313bc1",
+    "files": {
+      "display": "features/about/assets/about-5ae7313bc1-64.webp"
+    }
+  },
+  "features/about/assets/about-9b316992a6.png": {
+    "sha": "9b316992a6",
+    "files": {
+      "display": "features/about/assets/about-9b316992a6-64.webp"
+    }
+  },
+  "features/about/assets/about-33b8957d57.png": {
+    "sha": "33b8957d57",
+    "files": {
+      "display": "features/about/assets/about-33b8957d57-64.webp"
+    }
+  },
+  "features/about/assets/about-25f53cfb2a.png": {
+    "sha": "25f53cfb2a",
+    "files": {
+      "display": "features/about/assets/about-25f53cfb2a-64.webp"
+    }
+  },
+  "features/about/assets/about-45a6fe196c.png": {
+    "sha": "45a6fe196c",
+    "files": {
+      "display": "features/about/assets/about-45a6fe196c-64.webp"
+    }
+  },
+  "features/about/assets/about-23d1606d06.png": {
+    "sha": "23d1606d06",
+    "files": {
+      "display": "features/about/assets/about-23d1606d06-64.webp"
+    }
+  },
+  "features/about/assets/about-b1fc518f3c.png": {
+    "sha": "b1fc518f3c",
+    "files": {
+      "display": "features/about/assets/about-b1fc518f3c-64.webp"
+    }
+  },
+  "features/about/assets/about-d3b960e089.png": {
+    "sha": "d3b960e089",
+    "files": {
+      "display": "features/about/assets/about-d3b960e089-64.webp"
+    }
+  },
+  "features/about/assets/about-4f145a5c97.png": {
+    "sha": "4f145a5c97",
+    "files": {
+      "display": "features/about/assets/about-4f145a5c97-64.webp"
+    }
+  },
+  "features/about/assets/about-6979804be8.png": {
+    "sha": "6979804be8",
+    "files": {
+      "display": "features/about/assets/about-6979804be8-64.webp"
+    }
+  },
+  "features/about/assets/about-4fbe0fe8d3.png": {
+    "sha": "4fbe0fe8d3",
+    "files": {
+      "display": "features/about/assets/about-4fbe0fe8d3-64.webp"
+    }
+  },
+  "features/about/assets/about-268e0291bf.png": {
+    "sha": "268e0291bf",
+    "files": {
+      "display": "features/about/assets/about-268e0291bf-64.webp"
+    }
+  },
+  "features/about/assets/about-3f416dd416.png": {
+    "sha": "3f416dd416",
+    "files": {
+      "display": "features/about/assets/about-3f416dd416-64.webp"
+    }
+  },
+  "features/about/assets/about-9f88f7ea7f.png": {
+    "sha": "9f88f7ea7f",
+    "files": {
+      "display": "features/about/assets/about-9f88f7ea7f-64.webp"
+    }
+  },
+  "features/contact/assets/contact-244b723669.png": {
+    "sha": "244b723669",
+    "files": {
+      "display": "features/contact/assets/contact-244b723669-64.webp"
+    }
+  },
+  "features/work/assets/film0.mp4": {
+    "sha": "3ff43e3e3a",
+    "files": {
+      "low": "features/work/assets/film0-low.mp4"
+    }
+  },
+  "features/work/assets/film1.mp4": {
+    "sha": "902b6e5ab5",
+    "files": {
+      "low": "features/work/assets/film1-low.mp4"
+    }
+  },
+  "features/work/assets/film3.mp4": {
+    "sha": "b297811953",
+    "files": {
+      "low": "features/work/assets/film3-low.mp4"
+    }
+  },
+  "features/work/assets/film4.mp4": {
+    "sha": "a3a1a06322",
+    "files": {
+      "low": "features/work/assets/film4-low.mp4"
+    }
+  }
+}

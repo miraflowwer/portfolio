@@ -1,0 +1,142 @@
+[
+  {
+    "slug": "dengue-seir-qc",
+    "scene": 2,
+    "title": "Kulambo",
+    "film": "narrated",
+    "cat": 2,
+    "cover": "kulambo",
+    "reel": "film4",
+    "hook": "Dengue cases in Quezon City more than doubled in two weeks in early 2025. Kulambo estimates the next eight weeks and shows how sure it is, so health teams can plan beds, test kits and people before a surge.",
+    "tag": "Quezon City · Open-source research",
+    "role": "Solo researcher & developer",
+    "repo": "miraflowwer/kulambo",
+    "demo": "https://kulambo.pages.dev",
+    "parts": [
+      [
+        "Could the city have seen it coming?",
+        "This began as my solo Grade 12 capstone at Lagro High School, nominated for Best Research alongside full teams. At Quezon City University I retired its measles simulation and built a forecast of weekly dengue cases, one to eight weeks ahead. Replayed on early 2025, it fell 356 cases short of the peak. Two weeks later it was within 27.",
+        "kulambo",
+        "The archived eight-week forecast"
+      ],
+      [
+        "Show the doubt beside the number.",
+        "Each estimate comes with a likely range and the chance of passing the alert level. You can see how it reacts to more cases, more rain or warmer weather, then copy a brief in English or Tagalog with its numbers checked against the forecast. Everything runs in the browser. The forecast has expired, and the site says so.",
+        "kulambo_brief",
+        "The brief, with its checks beside it"
+      ],
+      [
+        "Letting the test decide.",
+        "I set the rules before testing, so the best forecast would win, even over the neural network I built. LightGBM, a simpler model, scored 27.08 to its 33.29, where lower is better, so that is what the site runs. Tracing the difference taught me the most: my network scaled with recent counts, so it carried a peak into the weeks after. I also learned where a city could gain more than from a better model. Getting case reports two weeks sooner cuts LightGBM’s error from 37.90 to 27.08.",
+        "kulambo_results",
+        "Test results for 2024 and 2025"
+      ]
+    ],
+    "listResult": "Research prototype",
+    "outcome": "Research prototype · Paper"
+  },
+  {
+    "slug": "tanim",
+    "scene": 1,
+    "title": "Tanim",
+    "cat": 1,
+    "cover": "TANIM",
+    "reel": "film1",
+    "hook": "Farmers commit to a crop months before they know what it will earn. Tanim lets them compare harvests, prices and costs while they can still change the plan.",
+    "tag": "UPLB Agrinnovation 2026",
+    "role": "Team leader & full-stack developer",
+    "repo": "miraflowwer/Tanim",
+    "parts": [
+      [
+        "The harvest starts months earlier.",
+        "A shortage of ube got us thinking about the decision a grower makes before planting. I led Team QCUltivators in building a way to compare crops for a farm in Luzon while there’s still time to change the plan.",
+        "TANIM",
+        "Tanim · Crop planning simulator"
+      ],
+      [
+        "Try the next season.",
+        "Pick a crop and a location. The simulator brings Philippine Statistics Authority harvest records, farmgate prices and costs into one comparison. A grower can change the plan and see what that does to the estimate.",
+        "film1",
+        "From choosing a crop to reviewing a plan"
+      ],
+      [
+        "A blank isn’t a zero.",
+        "A blank entry could mean nobody reported the harvest. Filling it with zero would make a crop look undersupplied. We kept missing values separate. Tanim finished in the top ten at UPLB Agrinnovation 2026.",
+        "uplb",
+        "UPLB Agrinnovation · Certificate of Recognition"
+      ]
+    ],
+    "listResult": "Top 10",
+    "outcome": "Top 10",
+    "demo": "Tanim"
+  },
+  {
+    "slug": "crewsignal",
+    "scene": 4,
+    "title": "CrewSignal",
+    "cat": 1,
+    "cover": "CREW",
+    "reel": "film3",
+    "hook": "A crew far from Earth can’t wait for a signal to log how they feel. CrewSignal keeps twelve health readings on the device, so every check-in works offline.",
+    "tag": "NASA Space Apps Manila 2026",
+    "role": "Technical lead",
+    "repo": "silentshiro-g1thub/crewsignal-spaceapps",
+    "parts": [
+      [
+        "A check-in that works offline.",
+        "I led the technical work on CrewSignal, a challenge prototype for a crew away from reliable internet. We started with one task that had to work on its own. A crew member should be able to enter a reading and find it again.",
+        "CREW",
+        "CrewSignal · Check-in screen"
+      ],
+      [
+        "Twelve readings in context.",
+        "Crew members can enter twelve indicators by hand. The check-in stays in an offline log. That lets the crew keep a record even when there’s no live connection to a shared dashboard.",
+        "film3",
+        "Entering a check-in with synthetic data"
+      ],
+      [
+        "Whose clock is it?",
+        "A calendar date and a mission day answer different questions. We kept both in view so the crew could relate a new entry to the mission timeline. We demonstrated the flow with synthetic data at Space Apps Manila.",
+        "space",
+        "NASA Space Apps · Participation certificate"
+      ]
+    ],
+    "listResult": "Hackathon",
+    "outcome": "Galactic Problem Solver"
+  },
+  {
+    "slug": "wildsense",
+    "scene": 3,
+    "title": "WildSense",
+    "cat": 1,
+    "cover": "WILD",
+    "reel": "film0",
+    "hook": "When every camera alert looks urgent, rangers can’t tell where to go first. WildSense ranks each sighting by risk and shows the rules behind the score.",
+    "tag": "Teens in AI · AI4Good Incubator 2026",
+    "role": "Main full-stack developer",
+    "repo": "miraflowwer/WildSense",
+    "parts": [
+      [
+        "Two numbers, two decisions.",
+        "A camera can be quite sure it saw an elephant. That tells a ranger very little about how soon to act. For Team GAHM, I worked across the stack to show detection confidence and urgency separately on the same map.",
+        "WILD",
+        "Ranger dashboard · Bandipur simulation"
+      ],
+      [
+        "Why did this score 87?",
+        "In our simulation, a herd of elephants is moving toward a farm 5.9 km away. The camera reports 91% confidence. Open the alert and you can trace the 87 urgency points back to seven rules, one by one.",
+        "film0",
+        "Following an alert to its scoring rules"
+      ],
+      [
+        "Keep uncertainty visible.",
+        "When a leopard’s direction is unknown, its urgency drops by eight points. Low confidence costs another five. The warning stays on the map so a ranger can still investigate. WildSense took second place at the incubator.",
+        "award",
+        "Team GAHM · Second place"
+      ]
+    ],
+    "listResult": "2nd place",
+    "outcome": "Second place",
+    "demo": "WildSense"
+  }
+]

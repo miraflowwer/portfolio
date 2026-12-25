@@ -1,0 +1,50 @@
+    .collection { padding-bottom:clamp(3rem,7.5vh,6rem) }
+    .work-top,.filters,.switch,.switch button,.paging,.groups,.links { display:flex; align-items:center }
+    .work-top { justify-content:space-between; padding:clamp(14px,2vh,30px) 0; gap:1rem }
+    .filters,.switch { gap:clamp(1rem,2vw,2.6rem) }
+    .filters button,.switch button { min-height:2.75rem; font-size:clamp(.92rem,1.12vw,1.14rem); letter-spacing:-.018em; color:var(--muted); font-weight:480 }
+    .switch button { gap:.52em }
+    .filters button { position:relative }
+    .filters button::after { content:''; position:absolute; left:0; bottom:6px; right:0; height:1px; background:currentColor; transform:scaleX(0); transform-origin:0; transition:transform .35s var(--ease) }
+    .filters button[aria-pressed="true"]::after { transform:none }
+    .work-top button[aria-pressed="true"] { color:var(--ink) }
+    .work-top button[aria-pressed="true"] { font-weight:650 }
+    .switch .icon { width:1.3em; height:1.3em }
+    .switch button[aria-pressed="false"] { color:var(--muted) }
+    .showcase { display:grid; grid-template-columns:.97fr 1.24fr; gap:5vw; align-items:start }
+    .project-list { border-top:1px solid var(--line); align-self:start }
+    .project { display:flex; align-items:center; position:relative; gap:clamp(.65rem,1.35vw,1.4rem); border-bottom:1px solid var(--line); min-height:clamp(76px,10.5vh,120px); padding:.85em 0; transition:color .3s }
+    .project .ordinal,.position { font-size:.82rem; font-variant-numeric:tabular-nums; color:var(--muted) }
+    .project .ordinal { align-self:center }
+    .project-title { font:400 clamp(2.1rem,min(4.15vw,6.6vh),4.3rem)/1.04 var(--serif); letter-spacing:-.043em; transition:transform .35s var(--ease) }
+    .showcase .project-info,.showcase .project-win,.index .feature { display:none }
+    .project>.external { width:1.8em; height:1.8em; margin-left:auto; stroke-width:1.25 }
+    .showcase .project>.external { opacity:0; transition:opacity .3s }
+    .showcase .project.active>.external { opacity:1; rotate:45deg }
+    .showcase .project.active { color:var(--accent) }
+    .project.active .project-title { transform:translateX(.07em) }
+    .showcase .project.active .project-title { font-style:italic }
+    .index .project { display:grid; grid-template-columns:2% 35% 21% auto 2.4rem; min-height:clamp(86px,12.5vh,140px) }
+    .index .project-info,.index .project-win { font-size:clamp(.9rem,1.17vw,1.2rem); font-weight:520 }
+    .project-info span { display:block; margin-top:.3rem; font-size:.85em; font-weight:430; color:var(--muted) }
+    .all-work { display:inline-flex; align-items:center; gap:.7em; min-height:3.25rem; margin-top:clamp(1rem,2.4vh,1.75rem); padding:.6em 1.35em; border:1px solid; font-size:1.05rem; font-weight:550; transition:color .3s var(--ease),background-color .3s var(--ease) }
+    .feature { display:grid; grid-template-columns:1fr auto; gap:.5rem 1.4rem; align-items:end; touch-action:pan-y pinch-zoom }
+    .preview { background:var(--bg); transition:background-color .9s var(--ease); display:grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items:center; grid-column:1/-1; overflow:hidden; height:clamp(255px,min(37.7vh,27vw),525px); position:relative; isolation:isolate }
+    .preview img { width:auto; height:auto; max-height:84%; max-width:88%; object-fit:contain; box-shadow:0 10px 24px #08171032; transition:scale .65s var(--ease); z-index:1 }
+    .preview .model { width:86%; max-width:600px; color:var(--fg); z-index:1 }
+    .summary { padding-block:.75rem .2rem; grid-column:1/-1 }
+    .summary h3 { display:none }
+    .result { color:var(--muted); font-size:clamp(.88rem,1.02vw,1.06rem); font-weight:520 }
+    .question { margin:.25em 0 0; font-size:clamp(1.1rem,1.46vw,1.55rem); line-height:1.3; letter-spacing:-.026em; max-width:53ch }
+    .read { align-self:center }
+    .paging { margin-right:-11px; gap:.3rem }
+    .paging .icon { width:1.45rem; height:1.45rem }
+    .position { min-width:4ch; text-align:center }
+    @media (hover:hover) and (pointer:fine) {
+      .work .read:hover,.paging button:hover,.work .line-link:hover,.project:hover { color:var(--accent) }
+      .all-work:hover { color:var(--paper); background-color:var(--ink) }
+      .filters button:hover::after { transform:none }
+      .work-top button:hover { color:var(--ink) }
+      .project:hover .project-title { transform:translateX(.07em) }
+      .preview:hover img { scale:1.045 }
+    }

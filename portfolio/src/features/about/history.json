@@ -1,0 +1,90 @@
+{
+  "experience": [
+    [
+      "jpcs",
+      "JPCS-QCU Chapter",
+      "Head of Board of Programmers",
+      "August 2026",
+      "I lead the Board of Programmers for the Junior Philippine Computer Science Society at Quezon City University.",
+      "cyber",
+      "JPCS CyberSecure-U · QCU Chapter"
+    ],
+    [
+      "ssc",
+      "Supreme Student Council",
+      "Internal Affairs Council of Leader Committee Member",
+      "Quezon City University",
+      "I’m building the Internal Affairs portal, a private workspace for the council with authenticator sign-in. I also work with student leaders across Quezon City University on the committee.",
+      "portal",
+      "Internal Affairs portal · In progress"
+    ],
+    [
+      "phil",
+      "Philippine Space Agency",
+      "Student Researcher",
+      "Grade 10 · 2023 to 2024",
+      "I checked records for the PhilSA and JAXA Space Seeds experiment. I used Python to find missing observations, mismatched units and outliers in growth records.",
+      "seeds",
+      "Meeting with PhilSA in Batasan, May 2024"
+    ]
+  ],
+  "events": [
+    [
+      "teens",
+      "Teens in AI",
+      "Main full-stack developer",
+      "AI4Good Incubator 2026",
+      "I built the web application with Team GAHM. Our challenge was to make a wildlife alert useful to the person deciding where to respond. WildSense took second place.",
+      "award",
+      "Team GAHM · WildSense",
+      3
+    ],
+    [
+      "uplb",
+      "UPLB Agrinnovation 2026",
+      "Team leader",
+      "Top ten · Team QCUltivators",
+      "I led our team at UPLB and worked across the stack on Tanim. We brought a crop simulator to the competition and asked how farmers could compare options before committing a season.",
+      "uplb",
+      "UPLB Agrinnovation · Certificate of Recognition",
+      1
+    ],
+    [
+      "nasa",
+      "NASA Space Apps Manila",
+      "Technical lead",
+      "2026 · CrewSignal",
+      "Our team took on the challenge of crew health tracking when connectivity is unreliable. I led the technical work on the offline check-in prototype.",
+      "space",
+      "NASA Space Apps Manila · Galactic Problem Solver certificate",
+      2
+    ],
+    [
+      "dost",
+      "DOST Level Up 3.0",
+      "Game developer",
+      "RESBAK!",
+      "I ported the game logic for RESBAK! from C# to GDScript in Godot.",
+      null,
+      "Department of Science and Technology"
+    ],
+    [
+      "inno",
+      "LPU InnoVision 2026",
+      "Awaiting the event",
+      "Up next",
+      "I plan to attend LPU InnoVision 2026.",
+      null,
+      "InnoVision"
+    ],
+    [
+      "aws",
+      "QCU-AWS Student Builder Group Sandbox 2027",
+      "Awaiting the event",
+      "Up next",
+      "I plan to join the QCU-AWS Student Builder Group for Sandbox 2027.",
+      null,
+      "AWS Student Builder Group · QCU"
+    ]
+  ]
+}

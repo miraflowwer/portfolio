@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b1d5e1">
+  <meta name="description" content="Ardee Laraño is a software developer and student researcher in Quezon City, Philippines. Explore his software, games and research.">
+  <title>Ardee Laraño | Software Developer</title>
+{{#hosted}}
+  <link rel="preload" as="font" type="font/woff2" href="{{asset shared/assets/font-9fea608a94.woff2}}" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="{{asset shared/assets/font-5a51946dff.woff2}}" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="{{asset shared/assets/font-5eb09b5ac0.woff2}}" crossorigin>
+  <link rel="preload" as="script" href="{{app}}">
+{{/hosted}}
+  <style>
+    html.starting { background:#b1d5e1 }
+    .starting body { visibility:hidden }
+    .starting * { transition:none!important }
+    /* A slow connection may show the page before its picture, which then fades in. */
+    .photo { transition:opacity .7s ease-out }
+    html:not(.pond-ready) .photo { opacity:0 }
+  </style>
+  <script>
+{{include shared/boot.js}}
+  </script>
+  <link rel="icon" type="image/png" href="{{asset shared/assets/shared-8da94755e7.png}}">
+  <style>
+{{include shared/base.css}}
+{{include features/home/scene.css}}
+{{include shared/pond.css}}
+{{include features/work/gallery.css}}
+{{include features/about/about.css}}
+{{include features/contact/contact.css}}
+{{include shared/responsive.css}}
+{{include features/resume/resume.css}}
+{{include shared/viewer.css}}
+{{include features/work/cases.css}}
+{{include shared/compact.css}}
+{{include shared/quality.css}}
+  </style>
+  <script>
+    // Fonts and the pond arrive together, so the first frame is a finished one.
+    const firstLook = Promise.allSettled([...Array.from(document.fonts, font => font.load()), loadPond(document.documentElement).catch(() => {}).then(() => document.documentElement.classList.add('pond-ready'))]);
+  </script>
+</head>
+<body>
+{{include shared/header.html}}
+  <main>
+
+{{include features/home/home.html}}
+{{include features/work/work.html}}
+{{include features/about/about.html}}
+{{include features/resume/resume.html}}
+{{include features/contact/contact.html}}
+{{cases}}
+  </main>
+{{include shared/quality.html}}
+  <dialog id="viewer" aria-label="Enlarged project media">
+    <div class="viewer-bar">
+      <p></p>
+      <button type="button" class="magnify" aria-label="Zoom in"><svg class="icon " aria-hidden="true"><use href="#plus"></use></svg></button>
+      <button type="button" class="dismiss" aria-label="Close enlarged view"><svg class="icon " aria-hidden="true"><use href="#cross"></use></svg></button>
+    </div>
+    <div class="paper" tabindex="0"></div>
+  </dialog>
+{{#portable}}
+  <script type="text/plain" id="resume-data">{{asset shared/assets/resume-f5cbc2a344.pdf}}</script>
+{{/portable}}
+  <script>
+{{data}}
+  </script>
+  <script id="app">
+{{include shared/dom.js}}
+{{include shared/header.js}}
+{{include shared/motion.js}}
+{{include shared/quality.js}}
+{{include features/home/roles.js}}
+{{include shared/pond.js}}
+{{include shared/frog.js}}
+{{include shared/swipe.js}}
+    swipe(opening,step => selectScene(scene + step));
+{{include features/work/gallery.js}}
+{{include shared/viewer.js}}
+{{include features/work/visuals.js}}
+{{include features/work/cases.js}}
+{{include features/about/history.js}}
+{{include features/contact/contact.js}}
+{{include shared/films.js}}
+{{include features/resume/resume.js}}
+{{include shared/navigation.js}}
+    initResume();
+  </script>
+</body>
+</html>

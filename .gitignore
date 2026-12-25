@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+.wrangler/
+.env*
+
+# Built by portfolio/build.mjs
+portfolio/pages/
+portfolio/afterglow-rail-full.html
+
+# Kept locally
+github-profile/
+originals/
+/n-*.png

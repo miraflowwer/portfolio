@@ -1,0 +1,26 @@
+    .plate { margin:0; width:100% }
+    .enlarge { position:relative; display:grid; place-items:center; width:100%; background:#e5e7e1; cursor:zoom-in }
+    /* The picture's own proportions hold its place while it loads. */
+    .enlarge img { --cap:80vh; width:min(var(--w),var(--cap)*var(--r)); height:auto; max-width:100%; aspect-ratio:var(--r); object-fit:contain }
+    .enlarge .icon,.expand-demo { width:2.75rem; height:2.75rem; background:#081417d9; color:white; padding:10px; display:grid; place-items:center }
+    .enlarge .icon { position:absolute; right:10px; bottom:10px; transition:color .27s,background .27s }
+    @media (hover:hover) and (pointer:fine) {
+      .enlarge:hover .icon,.expand-demo:hover { color:var(--ink); background:var(--paper) }
+    }
+    .plate figcaption,.clip figcaption { margin-top:.78rem; color:var(--muted); font-size:.9rem; line-height:1.4 }
+    .full-view { overflow:hidden }
+    #viewer { position:fixed; padding:0; margin:auto; color:white; background:#08141b; width:100%; height:100dvh; max-height:none; max-width:none; border:0 }
+    #viewer::backdrop { background:#08141b }
+    #viewer[open] { display:grid; grid-template-rows:auto minmax(0,1fr) }
+    .viewer-bar { display:flex; position:relative; align-items:center; padding:calc(.56rem + env(safe-area-inset-top)) var(--gutter) .56rem; gap:.5rem; background:#0f242f }
+    .viewer-bar p { margin-right:auto; font-size:.96rem }
+    .viewer-bar .icon { width:1.6em; height:1.6em }
+    .viewer-bar:has(+.closer) .magnify .icon { transform:rotate(45deg) }
+    .paper { display:flex; overflow:auto; overscroll-behavior:contain; container-type:size; padding-bottom:env(safe-area-inset-bottom) }
+    .paper>img,.paper>.demo-frame { flex:none; margin:auto; object-fit:contain; max-width:100%; max-height:100%; cursor:zoom-in }
+    .paper>img { width:min(100%,var(--w),100cqh*var(--r)); height:auto }
+    .paper>.demo-frame { cursor:auto; width:min(100%, var(--native), (100cqh - 60px) * var(--ratio)); height:auto }
+    .paper.closer>img,.paper.closer>.demo-frame { width:clamp(1100px,145vw,2300px); max-width:none; max-height:none; cursor:zoom-out }
+    .paper.closer>.demo-frame { width:max(var(--native),115cqw); max-width:calc(var(--native)*1.5); cursor:auto }
+    .paper .expand-demo { display:none }
+    @media (max-width:760px),(max-aspect-ratio:11/20) { .viewer-bar p { font-size:.83rem } }

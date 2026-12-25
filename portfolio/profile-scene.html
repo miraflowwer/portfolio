@@ -1,0 +1,178 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Profile scene</title>
+<style>
+  @font-face { font-family:"DM Sans"; src:url("/src/shared/assets/font-9fea608a94.woff2"); font-weight:100 1000 }
+  @font-face { font-family:"Instrument Serif"; src:url("/src/shared/assets/font-5a51946dff.woff2"); font-style:italic }
+</style>
+<script type="module">
+  // Draws any moment of the profile loop. render-profile.mjs asks for the frames.
+  import { LOOP, SEGMENT, HOURS, SHORE, sunAt, moonAt, hourAt, landings, frogAt, nightAt, inkAt, roleAt } from '/profile-loop.mjs';
+
+  const TAU = Math.PI*2, INK = [16,37,45], IVORY = [251,248,232];
+  const load = async path => { const image = new Image(); image.src = path; await image.decode(); return image; };
+  const [photo,open,clouds,frog,moon] = await Promise.all([
+    'shared/assets/pond-1920.webp','shared/assets/pond-water.webp','shared/assets/clouds.webp','shared/assets/frog.webp','features/home/assets/moon.webp'
+  ].map(path => load('/src/'+path)));
+  await Promise.all([document.fonts.load('italic 200px "Instrument Serif"'),document.fonts.load('560 30px "DM Sans"')]);
+
+  const water = document.createElement('canvas'), gl = water.getContext('webgl',{alpha:false,preserveDrawingBuffer:true});
+  const program = gl.createProgram();
+  for (const [type,source] of [[gl.VERTEX_SHADER,'attribute vec2 p; varying vec2 at; void main(){ at=vec2(p.x+1.,1.-p.y)*.5; gl_Position=vec4(p,0.,1.); }'],[gl.FRAGMENT_SHADER,await (await fetch('/shader')).text()]]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader,source); gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+    gl.attachShader(program,shader);
+  }
+  gl.linkProgram(program); gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(program,'p');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
+  const at = name => gl.getUniformLocation(program,name);
+  [photo,open,clouds].forEach((image,unit) => {
+    gl.activeTexture(gl.TEXTURE0+unit);
+    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+    for (const [key,value] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D,key,value);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
+    gl.uniform1i(at(['photo','open','clouds'][unit]),unit);
+  });
+
+  function drawPond(t,W,H,shore,hour,sun,moonlight,disc = 1) {
+    if (water.width!==W || water.height!==H) { water.width = W; water.height = H; gl.viewport(0,0,W,H); }
+    const h = W*.625, top = shore-h*SHORE;
+    gl.uniform1f(at('time'),t);
+    gl.uniform1f(at('aspect'),1.6);
+    gl.uniform1f(at('shore'),shore/H);
+    gl.uniform1f(at('drift'),t/LOOP);
+    gl.uniform4f(at('frame'),1,H/h,0,-top/h);
+    // Rings still spreading when the loop ends carry on at its start.
+    gl.uniform3fv(at('drops'),landings.flatMap(([x,y,when]) => [x,y,when>t ? when-LOOP : when]));
+    ['high','mid','low','glow'].forEach((name,i) => gl.uniform3fv(at(name),hour.slice(i*3,i*3+3)));
+    gl.uniform2f(at('tone'),hour[12],hour[13]);
+    gl.uniform3f(at('sun'),sun.x,shore/H*(1-sun.up),sun.light);
+    gl.uniform3f(at('moon'),moonlight.x,shore/H*(1-moonlight.up),moonlight.light);
+    gl.uniform1f(at('shape'),W/H);
+    gl.uniform1f(at('disc'),disc);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+
+  // The same spread every run, so a new render only differs where the scene changed.
+  const spread = (i,k) => (Math.sin(i*127.1+k*311.7)*43758.5453%1+1)%1;
+  const canvas = document.createElement('canvas'), c = canvas.getContext('2d',{willReadFrequently:true});
+  const mixed = (a,b,m) => 'rgb('+a.map((v,i) => Math.round(v+(b[i]-v)*m))+')';
+
+  function drawNight(t,W,shore,night,place) {
+    if (night<=0) return;
+    for (let i=0;i<70;i++) {
+      const y = shore*.72*spread(i,2)**1.3;
+      c.globalAlpha = night*(.35+.65*spread(i,3))*(.7+.3*Math.sin(TAU*(t/LOOP*(3+i%4)+spread(i,4))))*(1-y/shore);
+      c.fillStyle = '#fff6da';
+      c.beginPath(); c.arc(W*spread(i,1),y,W*(.0005+.0009*spread(i,5)),0,TAU); c.fill();
+    }
+    const size = W*.1, x = W*place.x, y = shore*(1-place.up);
+    c.globalAlpha = night;
+    const reach = size*3, halo = c.createRadialGradient(x,y,0,x,y,reach);
+    // A bell-shaped falloff, so the glow has no edge.
+    for (let i=0;i<=16;i++) halo.addColorStop(i/16,`rgba(222,230,246,${(.42*Math.exp(-((i/16*3)**2)/.75)*(1-i/16)).toFixed(4)})`);
+    c.fillStyle = halo; c.fillRect(x-reach,y-reach,reach*2,reach*2);
+    c.drawImage(moon,x-size/2,y-size/2,size,size);
+    c.globalAlpha = 1;
+  }
+  function drawFrog(t,W,shore,night) {
+    const h = W*.625, top = shore-h*SHORE, f = frogAt(t,W);
+    const x = f.x*W, ground = top+f.ground*h, size = f.size*W;
+    c.save();
+    c.translate(x,ground); c.scale(1,.37);
+    const shade = c.createRadialGradient(0,0,0,0,0,size*.54);
+    shade.addColorStop(0,'#1d4a2ed0'); shade.addColorStop(.55,'#1d4a2e70'); shade.addColorStop(1,'#1d4a2e00');
+    c.globalAlpha = f.shade; c.fillStyle = shade; c.fillRect(-size,-size,size*2,size*2);
+    c.restore();
+    c.save();
+    c.translate(x,ground-f.lift*W+size*.01);
+    c.scale(f.facing*f.wide,1); c.rotate(f.turn); c.scale(1,f.tall);
+    c.filter = `brightness(${1-.26*night}) saturate(${1-.12*night})`;
+    c.drawImage(frog,-size/2,-size*.96,size,size);
+    c.restore();
+  }
+  function drawAir(t,W,H,shore,night) {
+    const day = 1-night;
+    c.fillStyle = '#17434b';
+    // One flock crosses while the sun is up, and is gone before the loop closes.
+    for (let i=0;i<8;i++) {
+      const u = t/(SEGMENT*4)*.88-.17+spread(i,11)*.16, flap = Math.sin(TAU*(t/LOOP*Math.round(11+5*spread(i,12))+spread(i,13))), s = W/1280*(.45+.5*spread(i,14));
+      c.save();
+      c.globalAlpha = .7*day*Math.min(1,Math.max(0,8*u),Math.max(0,8*(.95-u)));
+      c.translate(W*(1-u),shore*(.24+.42*spread(i,15)+.05*Math.sin(5*u+i))); c.rotate(-.1); c.scale(s,s);
+      c.beginPath(); c.moveTo(-10,-4-flap*5); c.quadraticCurveTo(-3,-5-flap*4,0,-.6); c.quadraticCurveTo(3,-6-flap*4,11,-3-flap*5);
+      c.quadraticCurveTo(5,-4-flap*2,1,1.7); c.lineTo(-1,2); c.quadraticCurveTo(-4,-3-flap*2,-10,-4-flap*5); c.fill();
+      c.restore();
+    }
+    for (let i=0;i<14;i++) {
+      const u = (spread(i,21)+t/LOOP)%1, depth = spread(i,23), v = spread(i,24), s = (.45+1.05*depth**2)*W/1000;
+      c.save();
+      c.globalAlpha = Math.min(1,8*u,8*(1-u))*(1-.35*night);
+      c.translate((1.06-1.13*u)*W,H*(.1+.72*spread(i,22)+.16*u+.03*Math.sin(11*u+v*16)));
+      c.rotate(-u*TAU*1.6+v*17); c.scale(s,s*(.2+.8*Math.abs(Math.cos(TAU*(t/LOOP*2+v)))));
+      c.fillStyle = ['#f0628c','#ffd3cf','#fff6e2'][Math.floor(v*3)]; c.strokeStyle = '#b02a5c'; c.lineWidth = .7;
+      c.beginPath(); c.moveTo(-9,1); c.quadraticCurveTo(0,-8,10,-1); c.quadraticCurveTo(1,6,-9,1); c.fill(); c.stroke();
+      c.restore();
+    }
+    if (night<=0) return;
+    for (let i=0;i<16;i++) {
+      const phase = TAU*(t/LOOP*(1+i%2)+spread(i,31)), r = W*(.006+.005*spread(i,34));
+      const x = W*(.04+.92*spread(i,32)+.014*Math.sin(phase)), y = shore+(H-shore)*(-.12+.95*spread(i,33))+W*.012*Math.cos(phase*2);
+      const glow = c.createRadialGradient(x,y,0,x,y,r);
+      glow.addColorStop(0,'#fff3b0'); glow.addColorStop(.17,'#ffe98a'); glow.addColorStop(.26,'#ffd84d66'); glow.addColorStop(1,'#ffd84d00');
+      c.globalAlpha = night*(.45+.55*Math.sin(TAU*(t/LOOP*4+spread(i,35)))**2);
+      c.fillStyle = glow; c.fillRect(x-r,y-r,r*2,r*2);
+    }
+    c.globalAlpha = 1;
+  }
+  function drawName(t,W,shore) {
+    const ink = inkAt(t), color = mixed(INK,IVORY,ink);
+    c.save();
+    c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = color;
+    // Soft halo keeps the lettering legible during dusk and dawn crossovers without looking outlined.
+    const mist = Math.sin(Math.PI*ink);
+    c.shadowColor = ink>.5 ? `rgba(8,22,38,${(.28+.24*mist).toFixed(3)})` : `rgba(255,248,236,${(.18+.38*mist).toFixed(3)})`;
+    c.shadowBlur = W*.014;
+    c.font = `italic ${W*.2}px "Instrument Serif"`; c.letterSpacing = W*-.007+'px';
+    c.fillText('Ardee',W/2,shore-W*.052);
+    c.shadowBlur = W*.01;
+    c.font = `560 ${W*.026}px "DM Sans"`; c.letterSpacing = W*-.0006+'px';
+    for (const {name,shift,alpha} of roleAt(t)) {
+      c.globalAlpha = alpha;
+      c.fillText(name,W/2,shore-W*.0145+shift*W*.013);
+    }
+    c.restore();
+    c.globalAlpha = 1;
+  }
+
+  window.frame = (t,W,H,shore) => {
+    const night = nightAt(t);
+    if (canvas.width!==W || canvas.height!==H) { canvas.width = W; canvas.height = H; }
+    const moonlight = moonAt(t);
+    drawPond(t,W,H,shore,hourAt(t),sunAt(t),moonlight);
+    c.globalAlpha = 1;
+    c.drawImage(water,0,0);
+    drawNight(t,W,shore,night,moonlight);
+    drawAir(t,W,H,shore,night);
+    drawName(t,W,shore);
+    drawFrog(t,W,shore,night);
+    return canvas.toDataURL('image/png');
+  };
+  // The calendar moves in the browser, so it only needs one still picture for each hour. It moves the sun itself.
+  const DARK = {x:0,up:-1,light:0};
+  const SKY = [{sun:{x:.17,up:.27,light:1}},{},{},{sun:{x:.765,up:.24,light:1}},{moonlight:{x:.3,up:.29,light:1}}];
+  window.still = (index,W,H,shore) => {
+    const {sun = DARK,moonlight = DARK} = SKY[index];
+    canvas.width = W; canvas.height = H;
+    drawPond(-1,W,H,shore,HOURS[index].light,sun,moonlight,0);
+    c.drawImage(water,0,0);
+    drawNight(0,W,shore,moonlight.light,moonlight);
+    return canvas.toDataURL('image/png');
+  };
+  window.ready = true;
+</script>

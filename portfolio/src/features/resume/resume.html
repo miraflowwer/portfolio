@@ -1,0 +1,21 @@
+    <section class="page viewing" id="resume" data-page="resume" aria-labelledby="resume-title" tabindex="-1" hidden>
+      <div class="screen vista" data-pond="resume" aria-hidden="true"></div>
+      <div class="resume-side">
+        <h2 id="resume-title">My <i>résumé</i></h2>
+        <div class="resume-tools">
+          <a class="line-link resume-file" download="Gabriel-Ardee-Larano-Resume.pdf"{{#hosted}} href="{{asset shared/assets/resume-f5cbc2a344.pdf}}"{{/hosted}}{{#portable}} href="#resume"{{/portable}}>Download PDF <svg class="icon down" aria-hidden="true"><use href="#arrow"></use></svg></a>
+          <a class="line-link resume-file" target="_blank" rel="noopener"{{#hosted}} href="{{asset shared/assets/resume-f5cbc2a344.pdf}}"{{/hosted}}{{#portable}} href="#resume"{{/portable}}>Open PDF <svg class="icon external" aria-hidden="true"><use href="#external"></use></svg></a>
+          <div class="zoom" role="group" aria-label="Zoom">
+            <button data-zoom-step="-1" aria-label="Zoom out"><svg class="icon" aria-hidden="true"><use href="#minus"></use></svg></button>
+            <output aria-live="polite">100%</output>
+            <button data-zoom-step="1" aria-label="Zoom in"><svg class="icon" aria-hidden="true"><use href="#plus"></use></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-frame" tabindex="0" role="region" aria-label="Résumé page. Use plus and minus to zoom, arrow keys to move.">
+        <div class="sheet">
+          <img src="{{asset features/resume/assets/page.svg}}" width="612" height="792" loading="lazy" decoding="async" draggable="false" alt="">
+{{include features/resume/page.html}}
+        </div>
+      </div>
+    </section>

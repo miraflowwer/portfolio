@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 -1 100 100">
+<defs><g id="ride" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="currentColor">
+<path d="M75 22Q73 47 56 66" stroke-width="5" fill="none"/>
+<g transform="translate(75 22) scale(.84) rotate(17)" stroke-width="2.7" fill="white">
+<ellipse cy="-13" rx="6.8" ry="10" transform="rotate(0)"/><ellipse cy="-13" rx="6.8" ry="10" transform="rotate(45)"/><ellipse cy="-13" rx="6.8" ry="10" transform="rotate(90)"/><ellipse cy="-13" rx="6.8" ry="10" transform="rotate(135)"/><ellipse cy="-13" rx="6.8" ry="10" transform="rotate(180)"/><ellipse cy="-13" rx="6.8" ry="10" transform="rotate(225)"/><ellipse cy="-13" rx="6.8" ry="10" transform="rotate(270)"/><ellipse cy="-13" rx="6.8" ry="10" transform="rotate(315)"/>
+<circle r="10" fill="currentColor"/></g>
+<path d="M36 76L19 73L11 65M41 80L30 92L17 91M48 66L62 56" fill="none" stroke-width="9"/>
+<path d="M41 57L55 66L44 85L27 74Z" stroke-width="5"/>
+<path d="M35 60Q15 65 5 49Q21 54 38 54L52 58L45 66Z" fill="white" stroke-width="3"/>
+<g transform="translate(-3 1) rotate(-27 40 43)">
+<path d="M26 45Q26 26 48 30Q57 32 58 44L62 48L57 49Q54 60 39 58Z" fill="white" stroke-width="3"/>
+<path d="M36 51Q22 49 19 36L12 28L25 30Q33 19 46 25L53 21L51 27Q59 28 60 36L48 33L40 42L39 37L34 43Z" stroke-width="3"/>
+<circle cx="51" cy="42" r="2.4"/>
+<path d="M50 50Q53 53 57 49" fill="none" stroke-width="2.4"/></g></g></defs>
+<use href="#ride" color="white" x="2" y="0"/><use href="#ride" color="white" x="-2" y="0"/><use href="#ride" color="white" x="0" y="2"/><use href="#ride" color="white" x="0" y="-2"/><use href="#ride" color="#000"/></svg>

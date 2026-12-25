@@ -1,0 +1,41 @@
+    <section class="page work" id="work" data-page="work" aria-labelledby="work-title" tabindex="-1" hidden>
+      <div class="banner">
+        <div class="screen vista" data-pond="work" aria-hidden="true"></div>
+        <h2 class="inner" id="work-title">Selected <i>work</i></h2>
+      </div>
+      <div class="inner collection">
+        <div class="work-top">
+          <div class="filters" role="group" aria-label="Filter work">
+            <button data-cat="0" aria-pressed="true">All work</button>
+            <button data-cat="1" aria-pressed="false">Hackathon</button>
+            <button data-cat="2" aria-pressed="false">Research</button>
+          </div>
+          <div class="switch" role="group" aria-label="Project view">
+            <button data-view="showcase" aria-label="Showcase" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM9 4v16M15 4v16"/></svg><span>Showcase</span></button>
+            <button data-view="index" aria-label="Index" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg><span>Index</span></button>
+          </div>
+        </div>
+        <div id="projects" class="showcase">
+          <div class="project-list">
+{{links}}
+            <a class="all-work" href="https://github.com/miraflowwer?tab=repositories" target="_blank" rel="noopener noreferrer">All my projects and work <svg class="icon external" aria-hidden="true"><use href="#external"></use></svg></a>
+          </div>
+          <div class="feature">
+            <a class="preview" href="#work/dengue-seir-qc"></a>
+            <div class="summary" aria-live="polite" aria-atomic="true">
+              <h3></h3>
+              <p class="result"></p>
+              <p class="question"></p>
+            </div>
+            <a class="read line-link" href="#work/dengue-seir-qc">View project <svg class="icon right" aria-hidden="true"><use href="#arrow"></use></svg></a>
+            <div class="paging">
+              <button type="button" data-project-step="-1" aria-label="Previous project"><svg class="icon left" aria-hidden="true"><use href="#arrow"></use></svg></button>
+              <span class="position"></span>
+              <button type="button" data-project-step="1" aria-label="Next project"><svg class="icon right" aria-hidden="true"><use href="#arrow"></use></svg></button>
+            </div>
+          </div>
+        </div>
+        <p id="matches" role="status" class="sr"></p>
+      </div>
+      <div class="inner onward"><a href="#home">Home</a><a href="#about" class="line-link">About me <svg class="icon right" aria-hidden="true"><use href="#arrow"></use></svg></a></div>
+    </section>
