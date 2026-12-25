@@ -1,7 +1,6 @@
 """Write the one-page résumé PDF. Needs ReportLab and the Times New Roman files that ship with macOS.
 
-One column, one field per line, real text in reading order, and no pictures or tables, so applicant tracking
-systems can match each title, employer and date to its own field.
+One text column in reading order, with places, dates and links set at the right edge of the same line.
 """
 import hashlib
 import re
@@ -17,8 +16,10 @@ SRC = Path(__file__).parent / 'src'
 FONTS = Path('/System/Library/Fonts/Supplemental')
 WIDTH, HEIGHT = 612, 792
 LEFT, RIGHT, TOP, BOTTOM = 40, 572, 36, 34
-BODY, HEADING, NAME = 9.9, 12, 20
+BODY, HEADING, NAME = 10, 12, 20
 LINE, INDENT = 11.4, 13
+ICON, GAP = 8.6, 3.5
+GITHUB = SRC / 'features/contact/assets/contact-244b723669.png'
 LINK = HexColor('#1F3A5F')
 CITY = 'Quezon City, Philippines'
 PROFILE = 'github.com/miraflowwer'
@@ -27,7 +28,7 @@ EDUCATION = [
     ('Quezon City University', CITY, 'Bachelor of Science in Computer Science', 'Expected May 2030',
      'Relevant coursework: Fundamentals of Programming (Java), Introduction to Computing'),
     ('Lagro High School', CITY, 'Senior High School, Science, Technology, Engineering and Mathematics (STEM)', 'March 2026',
-     'Academic average: 97'),
+     'With High Honors | Academic average: 97'),
 ]
 SKILLS = [
     ('Programming', 'Python, TypeScript, JavaScript, Java, R, GDScript, C# and C++ (basic)'),
@@ -39,28 +40,29 @@ SKILLS = [
     ('AI coding tools', 'Codex, Claude Code, Antigravity, Pi'),
 ]
 EXPERIENCE = [
-    ('Junior Philippine Computer Science Society, QCU Chapter', CITY, 'Head, Board of Programmers', 'August 2026 - Present', [
-        'Led Team QCUltivators in building Tanim for the UPLB NextGen Agri Hackathon, representing the chapter and college.']),
-    ('Quezon City University Supreme Student Council', CITY, 'Council of Leaders, Internal Affairs', 'August 2026 - Present', [
-        'Building the Internal Affairs portal, a private council workspace with authenticator sign-in (React, TypeScript).',
-        'Organized Likhahiwaga, a two-day campus event with 13 partner organizations and 25 student enterprises.',
+    ('Junior Philippine Computer Science Society, QCU Chapter', CITY, 'Head, Board of Programmers', 'Aug 2026 - Present', [
+        'Led the three-person Team QCUltivators at the 2026 UPLB NextGen Agri Hackathon, representing the chapter and the QCU College of Computer Studies, and finished in the top 10.',
+        'Served as the team’s main full-stack developer, working with one backend and one frontend developer to deliver Tanim.']),
+    ('Quezon City University Supreme Student Council', CITY, 'Council of Leaders, Internal Affairs', 'Aug 2026 - Present', [
+        'Building the Internal Affairs portal in React and TypeScript, a private workspace where council members sign in with an authenticator code and keep track of shared tasks.',
+        'Supported Likhahiwaga, a two-day campus event with 13 partner organizations and 25 student enterprises.',
         'Processed technical documents from event partners and prepared records for new council projects.']),
-    ('Philippine Space Agency', CITY, 'Student Research Intern', 'August 2023 - May 2024', [
+    ('Philippine Space Agency', CITY, 'Student Research Intern', 'Aug 2023 - May 2024', [
         'Built a Python pipeline to process seed germination and growth data for the PhilSA and JAXA Space Seeds experiment, replacing a manual spreadsheet workflow that took two hours per batch.',
         'Reduced data entry errors by 95% by standardizing units and flagging missing observations and outliers.']),
 ]
 PROJECTS = [
-    ('Kulambo', PROFILE + '/kulambo', 'Solo Researcher and Developer | Python, PyTorch, LightGBM, React, TypeScript', 'December 2026', [
-        'Built a research prototype that forecasts weekly dengue cases in Quezon City up to eight weeks ahead, with uncertainty ranges.',
-        'Tested eight models on 2024 and 2025 data. The one on the site cut forecast error by 57% against a same-week-last-year baseline.']),
-    ('Tanim', PROFILE + '/Tanim', 'Full-Stack Developer | React, Python, SQLite', 'September 2026', [
-        'Built an offline crop planner that lets Luzon farmers compare crops by harvest records, farmgate prices and costs.',
-        'Separated missing reports from zero yields to prevent false supply alerts. Top 10 at the 2026 UPLB NextGen Agri Hackathon.']),
-    ('CrewSignal', 'github.com/silentshiro-g1thub/crewsignal-spaceapps', 'Technical Lead | TypeScript, React', 'November 2026', [
-        'Led technical work on an offline log of twelve crew health indicators, a team prototype for NASA Space Apps Manila 2026.']),
-    ('WildSense', PROFILE + '/WildSense', 'Technical Lead | TypeScript, React, Leaflet', 'August 2026', [
-        'Led development of a seven-rule risk engine and map for rangers to prioritize wildlife reports near farms.',
-        'Lowered priority for incomplete reports while keeping them visible. Second place at the 2026 AI4Good Incubator by Teens in AI.']),
+    ('Kulambo', PROFILE + '/kulambo', 'Python, PyTorch, LightGBM, React, TypeScript', 'December 2026', [
+        'Built a solo research prototype that forecasts weekly dengue cases in Quezon City one to eight weeks ahead and shows a likely range beside each estimate, all in the browser.',
+        'Tested eight models on 2024 and 2025 data under rules fixed in advance, then chose LightGBM over my own neural network after it cut forecast error by 57% against a same-week-last-year baseline.']),
+    ('Tanim', PROFILE + '/Tanim', 'React, TypeScript, Python, SQLite', 'September 2026', [
+        'Built an offline planner as main full-stack developer so Luzon farmers and cooperatives can compare crops by harvest records, farmgate prices and production costs before they plant.',
+        'Kept missing reports separate from zero harvests, so a gap in the data would not look like a crop shortage.']),
+    ('CrewSignal', 'github.com/silentshiro-g1thub/crewsignal-spaceapps', 'TypeScript, React', 'November 2026', [
+        'Led the technical work on a team prototype for NASA Space Apps Manila 2026: an offline health log where crew members record twelve indicators by hand and keep every entry on their own device.']),
+    ('WildSense', PROFILE + '/WildSense', 'TypeScript, React, Leaflet', 'August 2026', [
+        'Led implementation as technical lead, from a seven-rule risk engine to the map and dashboard that show rangers which wildlife report to answer first and why.',
+        'Lowered the priority of incomplete reports while keeping them on the map. The team placed second among more than 40 teams at the 2026 AI4Good Incubator by Teens in AI.']),
 ]
 
 for name, file in (('Times', ''), ('Times-B', ' Bold'), ('Times-I', ' Italic')):
@@ -86,10 +88,37 @@ def draw(x, text, font='Times', size=BODY, href=None):
         page.linkURL(href, (x, y - 2, x + width(text, font, size), y + size - 1))
 
 
-def field(text, font='Times', href=None):
+def split(left, right, font):
     global y
     y -= LINE
-    draw(LEFT, text, font, href=href)
+    draw(LEFT, left, font)
+    draw(RIGHT - width(right), right)
+
+
+def repository(name, address):
+    """Project name on the left. GitHub mark, address and an external-link arrow on the right, all one link."""
+    global y
+    y -= LINE
+    draw(LEFT, name, 'Times-B')
+    x = RIGHT - ICON - GAP - width(address)
+    draw(x, address, href='https://' + address)
+    mark = x - GAP - ICON
+    page.drawImage(str(GITHUB), mark, y - 1.2, ICON, ICON, mask='auto')
+    page.setStrokeColor(LINK)
+    page.setLineWidth(.8)
+    left, base, side = RIGHT - ICON, y - .8, ICON - .8
+    box = page.beginPath()
+    box.moveTo(left + side * .45, base + side * .85)
+    for across, up in ((0, .85), (0, 0), (.85, 0), (.85, .4)):
+        box.lineTo(left + side * across, base + side * up)
+    box.moveTo(left + side * .4, base + side * .45)
+    box.lineTo(left + side, base + side)
+    box.moveTo(left + side * .62, base + side)
+    box.lineTo(left + side, base + side)
+    box.lineTo(left + side, base + side * .62)
+    page.drawPath(box)
+    page.setStrokeColor(black)
+    page.linkURL('https://' + address, (mark, y - 2, RIGHT, y + BODY - 1))
 
 
 def heading(text):
@@ -114,17 +143,13 @@ def wrap(text, limit):
 
 def entries(rows, projects=False):
     global y
-    for index, (name, aside, role, date, bullets) in enumerate(rows):
+    for index, (name, aside, detail, date, bullets) in enumerate(rows):
         y -= 3.2 if index else 0
         if projects:
-            position, tools = role.split(' | ')
-            field(f'{name}, {position}, {date}', 'Times-B')
-            field(aside, href='https://' + aside)
-            bullets = [*bullets, 'Technologies: ' + tools]
+            repository(name, aside)
         else:
-            field(role, 'Times-B')
-            field(f'{name}, {aside}')
-            field(date)
+            split(name, aside, 'Times-B')
+        split(detail, date, 'Times-I')
         for bullet in bullets:
             y -= .8
             for number, line in enumerate(wrap(bullet, RIGHT - LEFT - INDENT)):
@@ -147,10 +172,10 @@ for text, href in contact:
 heading('Education')
 for index, (school, city, degree, date, note) in enumerate(EDUCATION):
     y -= 3.2 if index else 0
-    field(degree, 'Times-B')
-    field(f'{school}, {city}')
-    field(date)
-    field(note)
+    split(school, city, 'Times-B')
+    split(degree, date, 'Times-I')
+    y -= LINE
+    draw(LEFT, note)
 heading('Technical Skills')
 for label, tools in SKILLS:
     y -= LINE

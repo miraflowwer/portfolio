@@ -38,8 +38,10 @@ for (const {area:[x,top,right,bottom], words} of lines) {
   for (const {text, area:[left,up,end,down]} of words) {
     const href = /^github\.com\/[\w./?=-]+$/.test(text) ? 'https://' + text : /^[\w.]+@[\w.]+$/.test(text) ? 'mailto:' + text : '';
     if (!href) continue;
+    // Project links carry a mark on each side, so the target covers both.
+    const side = /^github\.com\/[^/]+\/./.test(text) ? 14 : 2;
     const target = href.startsWith('https') ? ' target="_blank" rel="noopener noreferrer"' : '';
-    links.push(`<a href="${href}"${target} aria-label="${text}"><rect x="${round(left - 2)}" y="${round(up - 2)}" width="${round(end - left + 4)}" height="${round(down - up + 4)}"/></a>`);
+    links.push(`<a href="${href}"${target} aria-label="${text}"><rect x="${round(left - side)}" y="${round(up - 2)}" width="${round(end - left + side * 2)}" height="${round(down - up + 4)}"/></a>`);
   }
 }
 writeFileSync(join(src, 'features/resume/page.html'),
