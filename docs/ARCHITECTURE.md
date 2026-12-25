@@ -15,7 +15,7 @@ The portfolio runs in the browser. A single document owns navigation so moving b
 
 Run `node portfolio/build.mjs` from the workspace root with Node 22. The script assembles the styles, markup and classic scripts in the order defined by `portfolio/src/index.html`. They share a browser scope. About and Contact keep their state inside initializers. No runtime package installation or application server is required.
 
-For Cloudflare Pages, name the project `devflowwer`, keep the repository root as the project root and use the same command to build. `wrangler.toml` holds the name and the output directory, `portfolio/pages`, and `.node-version` selects Node 22. Only the output directory is intended for upload. It contains the entry page, a `_headers` file and the assets the page refers to. Original photos, source films, reference drafts and workspace documents stay outside it.
+For Cloudflare Pages, name the project `ardeebuilds`, keep the repository root as the project root and use the same command to build. `wrangler.toml` holds the name and the output directory, `portfolio/pages`, and `.node-version` selects Node 22. Only the output directory is intended for upload. It contains the entry page, a `_headers` file and the assets the page refers to. Original photos, source films, reference drafts and workspace documents stay outside it.
 
 The hosted page keeps its markup, styles and project data inline. Fonts, images, films, the résumé and the main script are separate files under `media`. Each name carries a content hash, so `_headers` lets browsers keep them for a year while the entry page is always checked again. The portable version embeds one copy of every asset, so a single file works offline. Both versions use the same fragment routes.
 
